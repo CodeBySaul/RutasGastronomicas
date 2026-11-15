@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primario">#B3541E</color>
+    <color name="sobre_primario">#FFFFFF</color>
+    <color name="primario_contenedor">#FFDBCB</color>
+    <color name="sobre_primario_contenedor">#3A1700</color>
+    <color name="secundario">#6B5D2F</color>
+    <color name="sobre_secundario">#FFFFFF</color>
+    <color name="secundario_contenedor">#F4E2A7</color>
+    <color name="sobre_secundario_contenedor">#221B00</color>
+    <color name="fondo">#FFF8F3</color>
+    <color name="tarjeta">#FFFFFF</color>
+    <color name="texto">#231A14</color>
+    <color name="texto_secundario">#53443B</color>
+    <color name="borde">#D8C2B8</color>
+    <color name="estrella">#E6A100</color>
+    <color name="error">#BA1A1A</color>
+</resources>

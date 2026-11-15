@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rutas Gastronómicas</string>
+
+    <!-- Comunes -->
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="guardar">Guardar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="editar">Editar</string>
+    <string name="volver">Volver</string>
+
+    <!-- Inicio de sesión y registro -->
+    <string name="lema">Descubre Gran Canaria bocado a bocado</string>
+    <string name="email">Email</string>
+    <string name="password">Contraseña</string>
+    <string name="nombre">Nombre</string>
+    <string name="entrar">Entrar</string>
+    <string name="crear_cuenta">Crear una cuenta</string>
+    <string name="registro">Registro</string>
+    <string name="registrarme">Registrarme</string>
+
+    <!-- Lista de rutas -->
+    <string name="hola_usuario">Hola, %1$s</string>
+    <string name="buscar_ruta">Buscar por nombre, temática o lugar</string>
+    <string name="sin_rutas">No hay rutas que mostrar</string>
+    <string name="nueva_ruta">Nueva ruta</string>
+    <string name="establecimientos">Establecimientos</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="sin_valoraciones">Sin valoraciones</string>
+    <string name="valoracion_media">★ %1$.1f (%2$d)</string>
+    <string name="detalles_ruta">Paradas: %1$d · Precio medio: %2$.2f €</string>
+
+    <!-- Formulario de ruta -->
+    <string name="editar_ruta">Editar ruta</string>
+    <string name="descripcion">Descripción</string>
+    <string name="ubicacion">Ubicación</string>
+    <string name="tematica">Temática (tapas, quesos, vinos…)</string>
+    <string name="precio_medio">Precio medio (€)</string>
+    <string name="elegir_paradas">Elegir paradas</string>
+    <string name="paradas_ninguna">Sin paradas elegidas</string>
+    <string name="ruta_guardada">Ruta guardada</string>
+
+    <!-- Detalle de ruta -->
+    <string name="paradas">Paradas</string>
+    <string name="sin_paradas">Esta ruta todavía no tiene paradas.</string>
+    <string name="valoraciones">Valoraciones</string>
+    <string name="aun_sin_valoraciones">Nadie ha valorado esta ruta todavía.</string>
+    <string name="valorar">Valorar</string>
+    <string name="valorar_ruta">Valorar esta ruta</string>
+    <string name="comentario">Comentario (opcional)</string>
+    <string name="precio_medio_valor">Precio medio: %1$.2f €</string>
+    <string name="probar">Para probar: %1$s</string>
+    <string name="eliminar_ruta">Eliminar ruta</string>
+    <string name="confirmar_eliminar_ruta">Se eliminarán también sus valoraciones. ¿Seguro?</string>
+    <string name="ruta_eliminada">Ruta eliminada</string>
+    <string name="eliminar_valoracion">Eliminar mi valoración</string>
+
+    <!-- Establecimientos -->
+    <string name="nuevo_establecimiento">Nuevo establecimiento</string>
+    <string name="editar_establecimiento">Editar establecimiento</string>
+    <string name="direccion">Dirección</string>
+    <string name="tipo">Tipo (bar, restaurante, bodega…)</string>
+    <string name="especialidad">Especialidad (opcional)</string>
+    <string name="eliminar_establecimiento">Eliminar establecimiento</string>
+    <string name="confirmar_eliminar_establecimiento">Se quitará de todas las rutas. ¿Seguro?</string>
+    <string name="sin_establecimientos">No hay establecimientos</string>
+</resources>

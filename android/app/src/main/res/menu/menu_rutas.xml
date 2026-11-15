@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menuEstablecimientos"
+        android:icon="@drawable/ic_restaurante"
+        android:title="@string/establecimientos"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/menuCerrarSesion"
+        android:icon="@drawable/ic_salir"
+        android:title="@string/cerrar_sesion"
+        app:showAsAction="ifRoom" />
+</menu>

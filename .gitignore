@@ -1,0 +1,26 @@
+# ----- Backend (Maven e IntelliJ) -----
+backend/target/
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+
+# Configuración local con la contraseña de la base de datos: no se sube.
+# La plantilla es application.properties.example.
+backend/src/main/resources/application.properties
+
+# ----- App Android (Gradle y Android Studio) -----
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+*.apk
+
+# ----- Sistema operativo -----
+Thumbs.db
+.DS_Store
