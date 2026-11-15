@@ -7,7 +7,152 @@ El proyecto tiene dos partes:
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
 
-> Pendiente: documentación del modelo de datos (E/R, UML y relacional), casos de uso y manuales de instalación y de usuario con capturas.
+> Pendiente: casos de uso, documentación del ORM y manuales de instalación y de usuario con capturas.
+
+## Modelo de datos
+
+### Esquema entidad-relación
+
+```mermaid
+flowchart LR
+    U[USUARIO] ---|1| R1{realiza} ---|N| V[VALORACION]
+    R[RUTA] ---|1| R2{recibe} ---|N| V
+    R ---|N| R3{incluye} ---|M| E[ESTABLECIMIENTO]
+
+    U --- u1([id - clave]) & u2([nombre]) & u3([email]) & u4([password])
+    R --- r1([id - clave]) & r2([nombre]) & r3([descripcion]) & r4([ubicacion]) & r5([tematica]) & r6([precio_medio])
+    E --- e1([id - clave]) & e2([nombre]) & e3([direccion]) & e4([tipo]) & e5([especialidad])
+    V --- v1([id - clave]) & v2([puntuacion]) & v3([comentario]) & v4([fecha])
+```
+
+- Un usuario realiza muchas valoraciones y cada valoración es de un solo usuario (1:N).
+- Una ruta recibe muchas valoraciones y cada valoración es de una sola ruta (1:N).
+- Una ruta incluye varios establecimientos (sus paradas) y un establecimiento puede estar en varias rutas (N:M).
+
+### Diagrama UML de clases
+
+Cada entidad pasa a ser una clase y cada relación, una asociación con su multiplicidad. La relación N:M queda como una colección de establecimientos dentro de `Ruta`.
+
+```mermaid
+classDiagram
+    class Usuario {
+        -Integer id
+        -String nombre
+        -String email
+        -String password
+    }
+    class Ruta {
+        -Integer id
+        -String nombre
+        -String descripcion
+        -String ubicacion
+        -String tematica
+        -Double precioMedio
+        +getValoracionMedia() Double
+        +getNumeroValoraciones() int
+    }
+    class Establecimiento {
+        -Integer id
+        -String nombre
+        -String direccion
+        -String tipo
+        -String especialidad
+    }
+    class Valoracion {
+        -Integer id
+        -Integer puntuacion
+        -String comentario
+        -LocalDate fecha
+    }
+    Usuario "1" -- "0..*" Valoracion : realiza
+    Ruta "1" -- "0..*" Valoracion : recibe
+    Ruta "0..*" -- "0..*" Establecimiento : incluye
+```
+
+### Modelo relacional
+
+Cada clase pasa a ser una tabla. Las relaciones 1:N se guardan con una clave ajena en `valoraciones`, y la N:M necesita una tabla intermedia, `ruta_establecimiento`, cuya clave primaria son las dos claves ajenas juntas.
+
+```
+usuarios (id, nombre, email, password)
+    PK: id          UNIQUE: email
+
+rutas (id, nombre, descripcion, ubicacion, tematica, precio_medio)
+    PK: id
+
+establecimientos (id, nombre, direccion, tipo, especialidad)
+    PK: id
+
+valoraciones (id, puntuacion, comentario, fecha, usuario_id, ruta_id)
+    PK: id          UNIQUE: (usuario_id, ruta_id)
+    FK: usuario_id -> usuarios.id
+    FK: ruta_id    -> rutas.id
+
+ruta_establecimiento (ruta_id, establecimiento_id)
+    PK: (ruta_id, establecimiento_id)
+    FK: ruta_id            -> rutas.id
+    FK: establecimiento_id -> establecimientos.id
+```
+
+```mermaid
+erDiagram
+    usuarios ||--o{ valoraciones : "usuario_id"
+    rutas ||--o{ valoraciones : "ruta_id"
+    rutas ||--o{ ruta_establecimiento : "ruta_id"
+    establecimientos ||--o{ ruta_establecimiento : "establecimiento_id"
+```
+
+### Campos, claves y relaciones
+
+**usuarios**
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | INT | PK, autoincremental | Identificador |
+| nombre | VARCHAR(80) | NOT NULL | Nombre que se muestra en las valoraciones |
+| email | VARCHAR(120) | NOT NULL, UNIQUE | Se usa para iniciar sesión |
+| password | VARCHAR(100) | NOT NULL | Contraseña cifrada con BCrypt |
+
+**rutas**
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | INT | PK, autoincremental | Identificador |
+| nombre | VARCHAR(100) | NOT NULL | Nombre de la ruta |
+| descripcion | VARCHAR(500) | | Texto opcional |
+| ubicacion | VARCHAR(80) | NOT NULL | Municipio o zona |
+| tematica | VARCHAR(40) | NOT NULL | Tapas, quesos, vinos… |
+| precio_medio | DOUBLE | NOT NULL | Gasto medio por persona, en euros |
+
+**establecimientos**
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | INT | PK, autoincremental | Identificador |
+| nombre | VARCHAR(100) | NOT NULL | Nombre del local |
+| direccion | VARCHAR(150) | NOT NULL | Dirección |
+| tipo | VARCHAR(40) | NOT NULL | Bar, restaurante, bodega… |
+| especialidad | VARCHAR(150) | | Lo que se recomienda probar |
+
+**valoraciones**
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| id | INT | PK, autoincremental | Identificador |
+| puntuacion | INT | NOT NULL | De 1 a 5 |
+| comentario | VARCHAR(300) | | Texto opcional |
+| fecha | DATE | NOT NULL | Día en que se hizo |
+| usuario_id | INT | NOT NULL, FK a usuarios | Quién valora |
+| ruta_id | INT | NOT NULL, FK a rutas | Qué ruta se valora |
+
+La pareja (usuario_id, ruta_id) es única: un usuario solo puede valorar una vez cada ruta.
+
+**ruta_establecimiento**
+
+| Campo | Tipo | Restricciones | Descripción |
+|---|---|---|---|
+| ruta_id | INT | PK, FK a rutas | Ruta |
+| establecimiento_id | INT | PK, FK a establecimientos | Parada de esa ruta |
 
 ## Requisitos
 
