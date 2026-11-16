@@ -247,6 +247,10 @@ Hay un repositorio por entidad, en el paquete `repositories`. Cada uno es una in
 - **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` de `Ruta` no son columnas: se calculan con la lista de valoraciones y aparecen en el JSON.
 - **Carga perezosa.** Las listas se leen de la base de datos solo cuando se usan. `spring.jpa.open-in-view=true` mantiene la sesión de Hibernate abierta hasta generar el JSON, para poder leerlas.
 
+## Gestión de tareas
+
+Las tareas se siguen en un tablero de GitHub Projects con las columnas Todo, In Progress y Done: [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio y, cuando se termina, se cierra indicando el commit que la cubre.
+
 ## Requisitos
 
 - JDK 21
