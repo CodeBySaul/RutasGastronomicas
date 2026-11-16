@@ -52,9 +52,9 @@ class DetalleRutaViewModel : ViewModel() {
         }
     }
 
-    fun eliminarValoracion(idValoracion: Int) {
+    fun eliminarValoracion(idValoracion: Int, idUsuario: Int) {
         viewModelScope.launch {
-            when (val resultado = repositorio.eliminarValoracion(idValoracion)) {
+            when (val resultado = repositorio.eliminarValoracion(idValoracion, idUsuario)) {
                 is Resultado.Exito -> cargar(idRuta)
                 is Resultado.Error -> _error.value = resultado.mensaje
             }

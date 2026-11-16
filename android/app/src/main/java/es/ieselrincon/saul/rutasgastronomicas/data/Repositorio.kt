@@ -62,8 +62,8 @@ class Repositorio {
     suspend fun crearValoracion(idRuta: Int, datos: ValoracionPeticion): Resultado<Valoracion> =
         llamar { api.crearValoracion(idRuta, datos) }
 
-    suspend fun eliminarValoracion(id: Int): Resultado<Unit> =
-        llamarSinDatos { api.eliminarValoracion(id) }
+    suspend fun eliminarValoracion(id: Int, idUsuario: Int): Resultado<Unit> =
+        llamarSinDatos { api.eliminarValoracion(id, idUsuario) }
 
     // Hace una llamada que devuelve datos y la convierte en un Resultado.
     private suspend fun <T> llamar(llamada: suspend () -> Response<T>): Resultado<T> {

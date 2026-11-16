@@ -3,14 +3,17 @@ package com.ieselrincon.rutasgastronomicas.controllers;
 import com.ieselrincon.rutasgastronomicas.exceptions.ConflictoException;
 import com.ieselrincon.rutasgastronomicas.exceptions.CredencialesIncorrectasException;
 import com.ieselrincon.rutasgastronomicas.exceptions.NoEncontradoException;
+import com.ieselrincon.rutasgastronomicas.exceptions.PermisoDenegadoException;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 // Convierte las excepciones en respuestas HTTP con un JSON {"error": "mensaje"},
 // para que la app pueda mostrar al usuario qué ha fallado.
@@ -30,6 +33,23 @@ public class ManejadorErrores {
     @ExceptionHandler(CredencialesIncorrectasException.class)
     public ResponseEntity<Map<String, String>> credencialesIncorrectas(CredencialesIncorrectasException ex) {
         return respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage());
+    }
+
+    @ExceptionHandler(PermisoDenegadoException.class)
+    public ResponseEntity<Map<String, String>> permisoDenegado(PermisoDenegadoException ex) {
+        return respuesta(HttpStatus.FORBIDDEN, ex.getMessage());
+    }
+
+    // Salta cuando falta un parámetro obligatorio de la URL, como ?usuarioId=1.
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<Map<String, String>> faltaParametro(MissingServletRequestParameterException ex) {
+        return respuesta(HttpStatus.BAD_REQUEST, "Falta el parámetro " + ex.getParameterName());
+    }
+
+    // Salta cuando un parámetro o una parte de la URL no tiene el tipo esperado (un id que no es un número).
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> tipoIncorrecto(MethodArgumentTypeMismatchException ex) {
+        return respuesta(HttpStatus.BAD_REQUEST, "El valor de " + ex.getName() + " no es válido");
     }
 
     // Salta cuando los datos recibidos no cumplen las validaciones (@Valid).

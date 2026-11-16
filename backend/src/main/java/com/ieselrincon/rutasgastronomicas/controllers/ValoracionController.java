@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -35,9 +36,10 @@ public class ValoracionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(servicio.crear(idRuta, datos));
     }
 
+    // El usuario que elimina se indica con un parámetro: DELETE /api/valoraciones/3?usuarioId=1
     @DeleteMapping("/valoraciones/{id}")
-    public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
-        servicio.eliminar(id);
+    public ResponseEntity<Void> eliminar(@PathVariable Integer id, @RequestParam Integer usuarioId) {
+        servicio.eliminar(id, usuarioId);
         return ResponseEntity.noContent().build();
     }
 }

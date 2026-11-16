@@ -26,7 +26,7 @@ Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuar
 | 9 | Eliminar una ruta | Usuario | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
 | 10 | Gestionar establecimientos | Usuario | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
 | 11 | Valorar una ruta | Usuario | Desde el detalle pulsa «Valorar», elige de 1 a 5 estrellas y escribe un comentario opcional. La nota media se actualiza. | Ya la había valorado: aviso. Solo se puede valorar una vez cada ruta. |
-| 12 | Eliminar una valoración | Usuario | La papelera solo aparece en sus propias valoraciones. | |
+| 12 | Eliminar una valoración | Usuario | La papelera solo aparece en sus propias valoraciones, y el servidor comprueba que sea su autor. | Si no lo es, el servidor lo rechaza (403). |
 
 ## Modelo de datos
 
@@ -298,6 +298,12 @@ La app llama a `http://10.0.2.2:8080/api/`, que es el ordenador visto desde el e
 | GET, POST | `/api/establecimientos` | Lista o crea establecimientos |
 | GET, PUT, DELETE | `/api/establecimientos/{id}` | Consulta, modifica o elimina un establecimiento |
 | GET, POST | `/api/rutas/{id}/valoraciones` | Lista las valoraciones de una ruta o añade una |
-| DELETE | `/api/valoraciones/{id}` | Elimina una valoración |
+| DELETE | `/api/valoraciones/{id}?usuarioId={idUsuario}` | Elimina una valoración; solo puede hacerlo su autor |
 
-Los errores se devuelven como `{"error": "mensaje"}` con el código 400 (datos no válidos), 401 (credenciales incorrectas), 404 (no existe) o 409 (conflicto con datos existentes).
+Los errores se devuelven como `{"error": "mensaje"}` con el código 400 (datos no válidos), 401 (credenciales incorrectas), 403 (no tiene permiso), 404 (no existe) o 409 (conflicto con datos existentes).
+
+### Permisos
+
+- Solo el autor puede eliminar su valoración. La app envía su id (`usuarioId`) y la API responde 403 si no coincide con el del autor.
+- Las rutas y los establecimientos son un catálogo compartido: cualquier usuario registrado puede crearlos, editarlos y eliminarlos.
+- La API no usa tokens: se fía del `usuarioId` que envía la app, así que no puede impedir que alguien se haga pasar por otro usuario. Es una simplificación de este proyecto; un sistema real usaría Spring Security con tokens (JWT).

@@ -16,6 +16,7 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 // Cada función corresponde a un endpoint del backend.
 // Retrofit genera el código que hace la llamada HTTP.
@@ -71,6 +72,7 @@ interface ApiService {
     @POST("rutas/{id}/valoraciones")
     suspend fun crearValoracion(@Path("id") idRuta: Int, @Body datos: ValoracionPeticion): Response<Valoracion>
 
+    // El backend solo deja eliminar una valoración a su autor, por eso se envía el usuario.
     @DELETE("valoraciones/{id}")
-    suspend fun eliminarValoracion(@Path("id") id: Int): Response<Unit>
+    suspend fun eliminarValoracion(@Path("id") id: Int, @Query("usuarioId") idUsuario: Int): Response<Unit>
 }

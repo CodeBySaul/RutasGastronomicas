@@ -162,7 +162,7 @@ fun PantallaDetalle(
                     TarjetaValoracion(
                         valoracion = valoracion,
                         esMia = valoracion.usuario.id == idUsuario,
-                        onEliminar = { viewModel.eliminarValoracion(valoracion.id) }
+                        onEliminar = { viewModel.eliminarValoracion(valoracion.id, idUsuario) }
                     )
                 }
             }
