@@ -7,7 +7,26 @@ El proyecto tiene dos partes:
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
 
-> Pendiente: casos de uso, documentación del ORM y manuales de instalación y de usuario con capturas.
+> Pendiente: manuales de instalación y de usuario con capturas.
+
+## Casos de uso
+
+Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuario registrado**. La sesión se guarda en el móvil, así que al abrir la app no hace falta volver a identificarse.
+
+| Nº | Caso de uso | Actor | Qué ocurre | Si falla |
+|---|---|---|---|---|
+| 1 | Registrarse | Visitante | Escribe nombre, email y contraseña (mínimo 6 caracteres). Se crea la cuenta y entra en la app. | El email ya existe: aviso y no se crea. |
+| 2 | Iniciar sesión | Visitante | Escribe email y contraseña y ve la lista de rutas. | Datos incorrectos: aviso. |
+| 3 | Cerrar sesión | Usuario | Pulsa el icono de salir y vuelve a la pantalla de acceso. | |
+| 4 | Ver las rutas | Usuario | La lista muestra de cada ruta su nombre, temática, ubicación, precio medio, número de paradas y nota media. | Sin conexión con el servidor: aviso. |
+| 5 | Buscar rutas | Usuario | Escribe en el buscador y la lista se filtra por nombre, temática o ubicación. | Sin coincidencias: «No hay rutas que mostrar». |
+| 6 | Ver el detalle de una ruta | Usuario | Pulsa una ruta y ve su descripción, sus paradas y sus valoraciones. | |
+| 7 | Crear una ruta | Usuario | Rellena el formulario, elige las paradas entre los establecimientos y guarda. | Faltan nombre, ubicación o temática, o el precio es negativo o no es un número: aviso y no se guarda. |
+| 8 | Editar una ruta | Usuario | Desde el detalle pulsa el lápiz, cambia los datos o las paradas y guarda. | Igual que el caso 7. |
+| 9 | Eliminar una ruta | Usuario | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
+| 10 | Gestionar establecimientos | Usuario | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
+| 11 | Valorar una ruta | Usuario | Desde el detalle pulsa «Valorar», elige de 1 a 5 estrellas y escribe un comentario opcional. La nota media se actualiza. | Ya la había valorado: aviso. Solo se puede valorar una vez cada ruta. |
+| 12 | Eliminar una valoración | Usuario | La papelera solo aparece en sus propias valoraciones. | |
 
 ## Modelo de datos
 
@@ -153,6 +172,80 @@ La pareja (usuario_id, ruta_id) es única: un usuario solo puede valorar una vez
 |---|---|---|---|
 | ruta_id | INT | PK, FK a rutas | Ruta |
 | establecimiento_id | INT | PK, FK a establecimientos | Parada de esa ruta |
+
+## ORM
+
+El ORM es Hibernate, que usamos a través de Spring Data JPA. Cada clase del paquete `models` representa una tabla y sus anotaciones JPA dicen cómo se guarda. Con `spring.jpa.hibernate.ddl-auto=update`, Hibernate crea las tablas al arrancar a partir de las clases, sin escribir SQL.
+
+### Entidades
+
+| Clase | Tabla | Particularidades |
+|---|---|---|
+| `Usuario` | `usuarios` | `email` es único. `password` se guarda cifrada y no se envía en el JSON. |
+| `Ruta` | `rutas` | Tiene las listas de paradas y de valoraciones. Calcula la nota media. |
+| `Establecimiento` | `establecimientos` | Lado inverso de la relación N:M con `Ruta`. |
+| `Valoracion` | `valoraciones` | Guarda las dos claves ajenas. La pareja (usuario, ruta) es única. |
+
+Todas siguen el mismo patrón:
+
+- `@Entity` y `@Table(name = "...")` para indicar la tabla.
+- `@Id` y `@GeneratedValue(strategy = GenerationType.IDENTITY)` en `id`: la clave la genera MariaDB con AUTO_INCREMENT.
+- `@Column(length = ..., nullable = ...)` en los demás atributos.
+- Constructor vacío (lo exige JPA), constructor con datos, getters y setters.
+
+### Relaciones mapeadas
+
+| Relación | Tipo | Lado propietario | Lado inverso |
+|---|---|---|---|
+| `Usuario` y `Valoracion` | 1:N | `Valoracion.usuario` | `Usuario.valoraciones` |
+| `Ruta` y `Valoracion` | 1:N | `Valoracion.ruta` | `Ruta.valoraciones` |
+| `Ruta` y `Establecimiento` | N:M | `Ruta.establecimientos` | `Establecimiento.rutas` |
+
+El lado propietario es el que define la clave ajena (en las 1:N, el de `@ManyToOne`) o la tabla intermedia (en la N:M). El lado inverso lleva `mappedBy` y no crea nada en la base de datos: solo lee la relación desde el otro extremo.
+
+**1:N entre `Usuario` y `Valoracion`** (la de `Ruta` y `Valoracion` es igual, con `ruta_id`):
+
+```java
+// Valoracion: crea la columna usuario_id
+@ManyToOne
+@JoinColumn(name = "usuario_id", nullable = false)
+private Usuario usuario;
+
+// Usuario: lista de sus valoraciones
+@OneToMany(mappedBy = "usuario")
+private List<Valoracion> valoraciones = new ArrayList<>();
+```
+
+**N:M entre `Ruta` y `Establecimiento`**, que necesita la tabla intermedia `ruta_establecimiento`:
+
+```java
+// Ruta: define la tabla intermedia
+@ManyToMany
+@JoinTable(
+        name = "ruta_establecimiento",
+        joinColumns = @JoinColumn(name = "ruta_id"),
+        inverseJoinColumns = @JoinColumn(name = "establecimiento_id"))
+private Set<Establecimiento> establecimientos = new HashSet<>();
+
+// Establecimiento: lado inverso
+@ManyToMany(mappedBy = "establecimientos")
+private Set<Ruta> rutas = new HashSet<>();
+```
+
+### Repositorios
+
+Hay un repositorio por entidad, en el paquete `repositories`. Cada uno es una interfaz que extiende `JpaRepository<Entidad, Integer>`, y Spring genera `findAll`, `findById`, `save`, `deleteById`… sin escribir código. Solo hay dos consultas añadidas, que Spring crea a partir del nombre del método:
+
+- `UsuarioRepository.findByEmail(email)`: busca un usuario por su email.
+- `ValoracionRepository.existsByUsuarioAndRuta(usuario, ruta)`: comprueba si un usuario ya valoró una ruta.
+
+### Decisiones del mapeo
+
+- **Sin `cascade`.** Al eliminar hay que borrar a mano lo que depende. `RutaService.eliminar` borra primero las valoraciones de la ruta. `EstablecimientoService.eliminar` quita el establecimiento de las rutas que lo incluyen antes de borrarlo. Ambos métodos son `@Transactional`, así que se hacen juntos o no se hace ninguno.
+- **`Set` en la N:M y `List` en las 1:N.** Un establecimiento no puede repetirse en la misma ruta. Las valoraciones sí forman una lista, y en `Ruta` se ordenan con `@OrderBy("id DESC")`, las más recientes primero.
+- **`@JsonIgnore`** en `password`, en los lados inversos y en `Valoracion.ruta`. Sin él, al convertir a JSON la ruta contendría sus valoraciones, y cada valoración su ruta, en un bucle sin fin.
+- **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` de `Ruta` no son columnas: se calculan con la lista de valoraciones y aparecen en el JSON.
+- **Carga perezosa.** Las listas se leen de la base de datos solo cuando se usan. `spring.jpa.open-in-view=true` mantiene la sesión de Hibernate abierta hasta generar el JSON, para poder leerlas.
 
 ## Requisitos
 
