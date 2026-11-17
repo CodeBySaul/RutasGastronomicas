@@ -7,8 +7,6 @@ El proyecto tiene dos partes:
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
 
-> Pendiente: manuales de instalación y de usuario con capturas.
-
 ## Casos de uso
 
 Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuario registrado**. La sesión se guarda en el móvil, así que al abrir la app no hace falta volver a identificarse.
@@ -274,34 +272,123 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 
 Las tareas se siguen en un tablero de GitHub Projects con las columnas Todo, In Progress y Done: [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio y, cuando se termina, se cierra indicando el commit que la cubre.
 
-## Requisitos
+## Manual de instalación
 
-- JDK 21
-- MariaDB
-- IntelliJ IDEA (backend) y Android Studio (app)
+Este manual explica cómo instalar y ejecutar la aplicación en un ordenador nuevo. Se probó en Windows 11.
 
-## Arrancar el backend
+### Requisitos
 
-1. Crea la base de datos en MariaDB:
+- JDK 21.
+- MariaDB, con un usuario que pueda crear bases de datos (en clase se usa `root`).
+- IntelliJ IDEA, para abrir y ejecutar el backend.
+- Android Studio, con un emulador de Android o un móvil con la depuración USB activada.
+- Git.
 
-   ```sql
-   CREATE DATABASE rutas_gastronomicas;
-   ```
+### 1. Descargar el proyecto
 
-2. En `backend/src/main/resources`, copia `application.properties.example` como `application.properties` y escribe tu contraseña de MariaDB. Ese archivo no se sube a Git.
-3. Abre la carpeta `backend` con IntelliJ y ejecuta `RutasGastronomicasApplication`. También se puede arrancar desde una terminal en `backend` con `mvnw.cmd spring-boot:run`.
+Clona el repositorio. La carpeta que se crea contiene `backend/` y `android/`. El repositorio es privado: hace falta tener acceso a él.
 
-Hibernate crea las tablas al arrancar. Si la base de datos está vacía, `DatosIniciales` inserta rutas, establecimientos y valoraciones de ejemplo (los establecimientos son inventados) y dos usuarios de prueba; sus credenciales están en `DatosIniciales.java`.
+```
+git clone https://github.com/CodeBySaul/RutasGastronomicas.git
+```
 
-La API queda en `http://localhost:8080/api`.
+### 2. Crear la base de datos
 
-## Arrancar la app Android
+Abre una consola de MariaDB y crea la base de datos vacía. La primera línea entra en MariaDB (pide la contraseña) y la segunda se escribe ya dentro. Las tablas las crea Hibernate al arrancar el backend, así que no hay que crearlas a mano.
 
-1. Abre la carpeta `android` con Android Studio.
-2. Con el backend en marcha, ejecuta la app en el emulador.
-3. En Android 16 o superior, la app pide permiso para acceder a la red local. Hay que aceptarlo: sin él no puede conectar con el backend.
+```
+mariadb -u root -p
+CREATE DATABASE rutas_gastronomicas;
+```
 
-La app llama a `http://10.0.2.2:8080/api/`, que es el ordenador visto desde el emulador. Para usar un móvil real, cambia `URL_BASE` en `RetrofitClient.kt` por la IP del ordenador.
+### 3. Configurar el backend
+
+1. En `backend/src/main/resources/`, copia el archivo `application.properties.example` con el nombre `application.properties`.
+2. Ábrelo y cambia `TU_CONTRASENA` por la contraseña de tu MariaDB. Si tu MariaDB no usa el puerto 3306, cambia también el puerto en la URL.
+
+El archivo `application.properties` no se sube a Git, porque lleva la contraseña.
+
+### 4. Arrancar el backend
+
+1. En IntelliJ, elige **File > Open** y abre la carpeta `backend` (la que contiene `pom.xml`). Espera a que descargue las dependencias de Maven.
+2. Abre `RutasGastronomicasApplication.java` y pulsa el triángulo verde junto a `main`, y después **Run**.
+3. Cuando termina de arrancar, la consola muestra `Started RutasGastronomicasApplication`. Si la base de datos estaba vacía, el backend crea datos de ejemplo y dos usuarios de prueba; sus credenciales están en `DatosIniciales.java`.
+4. Comprueba que funciona abriendo `http://localhost:8080/api/rutas/3` en un navegador. Debe aparecer una ruta en formato JSON:
+
+![El backend responde con una ruta en JSON](docs/capturas/api-rutas.png)
+
+También se puede arrancar desde una terminal abierta en la carpeta `backend`, con `mvnw.cmd spring-boot:run`.
+
+### 5. Arrancar la app Android
+
+1. En Android Studio, elige **File > Open** y abre la carpeta `android`. Espera a que termine la sincronización de Gradle.
+2. Elige un emulador (o tu móvil) en el selector de dispositivos y pulsa **Run**. El backend tiene que estar en marcha.
+3. En Android 16 o superior, la primera vez el sistema pregunta si la app puede conectar con dispositivos cercanos. Pulsa **Allow**: sin ese permiso, la app no llega al backend.
+4. Aparece la pantalla de inicio de sesión. Entra con un usuario de prueba o crea una cuenta nueva.
+
+![Permiso de red local](docs/capturas/permiso-red-local.png) ![Pantalla de inicio de sesión](docs/capturas/login.png)
+
+La app llama a `http://10.0.2.2:8080/api/`, que es el ordenador visto desde el emulador. Para usar un móvil real, cambia `URL_BASE` en `RetrofitClient.kt` por la IP del ordenador y conecta los dos a la misma wifi.
+
+### Problemas frecuentes
+
+| Síntoma | Qué hacer |
+|---|---|
+| Al arrancar el backend: `Access denied` | El usuario o la contraseña de `application.properties` no coinciden con los de MariaDB. |
+| Al arrancar el backend: `Unknown database` | Falta crear la base de datos (paso 2) o el nombre de la URL no coincide con el suyo. |
+| Al arrancar el backend: `Connection refused` | El servicio de MariaDB no está iniciado, o el puerto de la URL no es el suyo. |
+| El puerto 8080 está ocupado | Hay otro backend u otro programa abierto: ciérralo y vuelve a arrancar. |
+| La app muestra «No se puede conectar con el servidor» | El backend no está en marcha, o no se concedió el permiso de red local (paso 5.3). |
+
+## Manual de usuario
+
+Antes de empezar, el backend tiene que estar en marcha (consulta el manual de instalación).
+
+### Iniciar sesión, crear una cuenta y cerrar sesión
+
+Escribe tu email y tu contraseña y pulsa **Entrar**. Si no tienes cuenta, pulsa **Crear una cuenta**, escribe tu nombre, tu email y una contraseña de al menos 6 caracteres, y pulsa **Registrarme**. La app recuerda tu sesión: no tendrás que identificarte cada vez que la abras. Para cerrarla, pulsa el icono de salir de la barra superior de la lista de rutas: volverás a la pantalla de inicio de sesión.
+
+![Inicio de sesión](docs/capturas/login.png) ![Registro](docs/capturas/registro.png)
+
+### Ver y buscar rutas
+
+Al entrar ves la lista de rutas. Cada tarjeta muestra la temática, la nota media, el nombre, la ubicación, el número de paradas y el precio medio. Escribe en el buscador para filtrar por nombre, temática o ubicación. Pulsa una ruta para abrirla.
+
+![Lista de rutas](docs/capturas/lista-rutas.png) ![Búsqueda](docs/capturas/busqueda.png)
+
+### Ver una ruta
+
+La pantalla de detalle muestra la descripción, las paradas (los establecimientos que recorre la ruta) y las valoraciones de los usuarios. Arriba tienes el lápiz para editar la ruta y la papelera para eliminarla.
+
+![Detalle de una ruta](docs/capturas/detalle-ruta.png)
+
+### Valorar una ruta
+
+Pulsa **Valorar**, toca las estrellas para elegir de 1 a 5, escribe un comentario si quieres y pulsa **Aceptar**. Solo puedes valorar una vez cada ruta. Tu valoración aparece en la lista con una papelera: púlsala para eliminarla. Nadie más puede borrar tu valoración.
+
+![Valorar una ruta](docs/capturas/valorar.png) ![Tu valoración](docs/capturas/valoracion-propia.png)
+
+### Crear y editar una ruta
+
+Para crear una ruta, pulsa el botón **+** de la lista de rutas. Para editar una que ya existe, pulsa el lápiz en su detalle. Rellena el nombre, la ubicación, la temática y el precio medio; la descripción es opcional. Pulsa **Elegir paradas**, marca los establecimientos que forman la ruta y pulsa **Aceptar**. Termina con **Guardar**.
+
+![Formulario de ruta](docs/capturas/formulario-ruta.png) ![Elegir paradas](docs/capturas/elegir-paradas.png)
+
+### Eliminar una ruta
+
+Pulsa la papelera en el detalle de la ruta y confirma. Se eliminan también sus valoraciones; los establecimientos se conservan.
+
+![Confirmar el borrado de una ruta](docs/capturas/eliminar-ruta.png)
+
+### Gestionar establecimientos
+
+Pulsa el icono de cubiertos de la barra superior de la lista de rutas para ver todos los establecimientos. Con el botón **+** creas uno nuevo (el nombre, la dirección y el tipo son obligatorios; la especialidad es opcional), con el lápiz lo editas y con la papelera lo eliminas. Al eliminar un establecimiento desaparece de todas las rutas que lo incluían.
+
+![Establecimientos](docs/capturas/establecimientos.png) ![Nuevo establecimiento](docs/capturas/nuevo-establecimiento.png)
+
+## PDF de los manuales
+
+Los dos PDF, `docs/manual-instalacion.pdf` y `docs/manual-usuario.pdf`, se generan a partir de las dos secciones anteriores del README. Si cambias el texto o las capturas, vuelve a generarlos con Chrome instalado: `powershell -ExecutionPolicy Bypass -File docs\generar-pdf.ps1`.
 
 ## Endpoints
 
