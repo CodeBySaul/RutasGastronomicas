@@ -247,6 +247,29 @@ Hay un repositorio por entidad, en el paquete `repositories`. Cada uno es una in
 - **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` de `Ruta` no son columnas: se calculan con la lista de valoraciones y aparecen en el JSON.
 - **Carga perezosa.** Las listas se leen de la base de datos solo cuando se usan. `spring.jpa.open-in-view=true` mantiene la sesión de Hibernate abierta hasta generar el JSON, para poder leerlas.
 
+## Pruebas con la base de datos
+
+Las pruebas están en `backend/src/test/java/com/ieselrincon/rutasgastronomicas/PruebasBaseDatosTest.java`. Usan JUnit y se ejecutan contra la MariaDB real, la de `application.properties`. Todas las rutas de prueba empiezan por `ZZ-PRUEBA` y se borran al terminar cada prueba, así que no quedan datos.
+
+| Prueba | Qué comprueba |
+|---|---|
+| `conexionConLaBaseDeDatos` | Abre una conexión con MariaDB y comprueba que es válida y que apunta a una base de datos. |
+| `insertarYBorrar` | Inserta una ruta, comprueba que existe, la borra y comprueba que ya no existe. |
+| `crudCompleto` | Crea una ruta, la lee, cambia su descripción y su precio, vuelve a leerla y la elimina. |
+
+Para ejecutarlas, con MariaDB en marcha, abre una terminal en `backend` y escribe `mvnw.cmd test`. En IntelliJ también se pueden lanzar con clic derecho sobre la clase y **Run**. La salida de la última ejecución fue:
+
+```
+CONECTAR: MariaDB, base de datos rutas_gastronomicas
+INSERTAR: ruta con id 8
+BORRAR: ¿sigue existiendo? false
+CREAR: id 7, precio 12.5
+LEER: ZZ-PRUEBA crud
+ACTUALIZAR: precio 15.0, descripción 'Descripción cambiada'
+ELIMINAR: ¿sigue existiendo? false
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+```
+
 ## Gestión de tareas
 
 Las tareas se siguen en un tablero de GitHub Projects con las columnas Todo, In Progress y Done: [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio y, cuando se termina, se cierra indicando el commit que la cubre.
