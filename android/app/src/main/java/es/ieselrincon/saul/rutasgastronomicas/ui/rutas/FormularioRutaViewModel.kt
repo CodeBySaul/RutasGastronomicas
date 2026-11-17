@@ -7,6 +7,7 @@ import androidx.lifecycle.viewModelScope
 import es.ieselrincon.saul.rutasgastronomicas.data.Repositorio
 import es.ieselrincon.saul.rutasgastronomicas.data.Resultado
 import es.ieselrincon.saul.rutasgastronomicas.model.Establecimiento
+import es.ieselrincon.saul.rutasgastronomicas.model.EstablecimientoPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.Ruta
 import es.ieselrincon.saul.rutasgastronomicas.model.RutaPeticion
 import kotlinx.coroutines.launch
@@ -33,6 +34,10 @@ class FormularioRutaViewModel : ViewModel() {
     private val _guardado = MutableLiveData(false)
     val guardado: LiveData<Boolean> = _guardado
 
+    // Pasa a true cuando se acaba de crear un establecimiento desde el diálogo de paradas.
+    private val _establecimientoCreado = MutableLiveData(false)
+    val establecimientoCreado: LiveData<Boolean> = _establecimientoCreado
+
     // idRuta es null cuando se crea una ruta nueva.
     fun cargar(idRuta: Int?) {
         if (yaCargado) {
@@ -58,6 +63,32 @@ class FormularioRutaViewModel : ViewModel() {
 
     fun cambiarParadas(ids: List<Int>) {
         _idsParadas.value = ids
+    }
+
+    // Crea un establecimiento sin salir del formulario de la ruta. Si sale bien,
+    // se añade a la lista y queda marcado como parada.
+    fun crearEstablecimiento(nombre: String, direccion: String, tipo: String, especialidad: String) {
+        if (nombre.isBlank() || direccion.isBlank() || tipo.isBlank()) {
+            _error.value = "El nombre, la dirección y el tipo son obligatorios"
+            return
+        }
+        val datos = EstablecimientoPeticion(nombre, direccion, tipo, especialidad.ifBlank { null })
+        viewModelScope.launch {
+            when (val resultado = repositorio.crearEstablecimiento(datos)) {
+                is Resultado.Exito -> {
+                    val nuevo = resultado.datos
+                    _establecimientos.value = (_establecimientos.value ?: emptyList()) + nuevo
+                    _idsParadas.value = (_idsParadas.value ?: emptyList()) + nuevo.id
+                    _establecimientoCreado.value = true
+                }
+                is Resultado.Error -> _error.value = resultado.mensaje
+            }
+        }
+    }
+
+    // La pantalla ya ha reaccionado al aviso: se apaga para que no se repita.
+    fun establecimientoCreadoAtendido() {
+        _establecimientoCreado.value = false
     }
 
     fun guardar(

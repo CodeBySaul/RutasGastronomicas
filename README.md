@@ -47,7 +47,7 @@ Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuar
 | 4 | Ver las rutas | Usuario | La lista muestra de cada ruta su nombre, temática, ubicación, precio medio, número de paradas y nota media. | Sin conexión con el servidor: aviso. |
 | 5 | Buscar rutas | Usuario | Escribe en el buscador y la lista se filtra por nombre, temática o ubicación. | Sin coincidencias: «No hay rutas que mostrar». |
 | 6 | Ver el detalle de una ruta | Usuario | Pulsa una ruta y ve su descripción, sus paradas y sus valoraciones. | |
-| 7 | Crear una ruta | Usuario | Rellena el formulario, elige las paradas entre los establecimientos y guarda. | Faltan nombre, ubicación o temática, o el precio es negativo o no es un número: aviso y no se guarda. |
+| 7 | Crear una ruta | Usuario | Rellena el formulario, elige las paradas entre los establecimientos (si falta alguno, lo crea desde el mismo diálogo) y guarda. | Faltan nombre, ubicación o temática, o el precio es negativo o no es un número: aviso y no se guarda. |
 | 8 | Editar una ruta | Usuario | Desde el detalle pulsa el lápiz, cambia los datos o las paradas y guarda. | Igual que el caso 7. |
 | 9 | Eliminar una ruta | Usuario | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
 | 10 | Gestionar establecimientos | Usuario | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
@@ -398,7 +398,7 @@ Pulsa **Valorar**, toca las estrellas para elegir de 1 a 5, escribe un comentari
 
 ### Crear y editar una ruta
 
-Para crear una ruta, pulsa el botón **+** de la lista de rutas. Para editar una que ya existe, pulsa el lápiz en su detalle. Rellena el nombre, la ubicación, la temática y el precio medio; la descripción es opcional. Pulsa **Elegir paradas**, marca los establecimientos que forman la ruta y pulsa **Aceptar**. Termina con **Guardar**.
+Para crear una ruta, pulsa el botón **+** de la lista de rutas. Para editar una que ya existe, pulsa el lápiz en su detalle. Rellena el nombre, la ubicación, la temática y el precio medio; la descripción es opcional. Pulsa **Elegir paradas** y marca los establecimientos que forman la ruta. Si el sitio por el que pasa tu ruta todavía no existe, pulsa **Nuevo establecimiento** en ese mismo diálogo: lo creas y queda marcado. Cuando termines, pulsa **Aceptar** y después **Guardar**.
 
 ![Formulario de ruta](docs/capturas/formulario-ruta.png) ![Elegir paradas](docs/capturas/elegir-paradas.png)
 

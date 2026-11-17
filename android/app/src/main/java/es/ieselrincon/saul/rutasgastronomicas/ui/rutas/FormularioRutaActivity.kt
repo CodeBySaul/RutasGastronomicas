@@ -84,6 +84,15 @@ class FormularioRutaActivity : AppCompatActivity() {
                 finish()
             }
         }
+
+        // Al crear un establecimiento nuevo, se vuelve a abrir el diálogo de paradas
+        // y el establecimiento aparece ya marcado.
+        viewModel.establecimientoCreado.observe(this) { creado ->
+            if (creado) {
+                viewModel.establecimientoCreadoAtendido()
+                elegirParadas()
+            }
+        }
     }
 
     private fun mostrarParadas(textoParadas: TextView) {
@@ -114,6 +123,36 @@ class FormularioRutaActivity : AppCompatActivity() {
                 viewModel.cambiarParadas(elegidos.map { it.id })
             }
             .setNegativeButton(R.string.cancelar, null)
+            // Para usar un sitio que todavía no existe: se guardan las casillas marcadas,
+            // se abre el formulario del establecimiento y después se vuelve a este diálogo.
+            .setNeutralButton(R.string.nuevo_establecimiento) { _, _ ->
+                val elegidos = todos.filterIndexed { posicion, _ -> marcados[posicion] }
+                viewModel.cambiarParadas(elegidos.map { it.id })
+                mostrarFormularioEstablecimiento()
+            }
+            .show()
+    }
+
+    // Formulario para crear un establecimiento sin salir de la pantalla de la ruta.
+    private fun mostrarFormularioEstablecimiento() {
+        val vista = layoutInflater.inflate(R.layout.dialogo_establecimiento, null)
+        val campoNombre = vista.findViewById<TextInputEditText>(R.id.campoNombre)
+        val campoDireccion = vista.findViewById<TextInputEditText>(R.id.campoDireccion)
+        val campoTipo = vista.findViewById<TextInputEditText>(R.id.campoTipo)
+        val campoEspecialidad = vista.findViewById<TextInputEditText>(R.id.campoEspecialidad)
+
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.nuevo_establecimiento)
+            .setView(vista)
+            .setPositiveButton(R.string.guardar) { _, _ ->
+                viewModel.crearEstablecimiento(
+                    campoNombre.text.toString().trim(),
+                    campoDireccion.text.toString().trim(),
+                    campoTipo.text.toString().trim(),
+                    campoEspecialidad.text.toString().trim()
+                )
+            }
+            .setNegativeButton(R.string.cancelar) { _, _ -> elegirParadas() }
             .show()
     }
 
