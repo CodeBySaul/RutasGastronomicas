@@ -7,6 +7,34 @@ El proyecto tiene dos partes:
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
 
+## Tecnologías
+
+**Backend (`backend/`)**
+
+- Java 21 y Maven.
+- Spring Boot 4.1.2, con Spring Web MVC para la API REST.
+- Spring Data JPA con Hibernate como ORM.
+- MariaDB como base de datos, con su conector JDBC.
+- Bean Validation para validar los datos que recibe la API.
+- BCrypt (`spring-security-crypto`) para cifrar las contraseñas.
+- JUnit para las pruebas con la base de datos.
+
+**App Android (`android/`)**
+
+- Kotlin 2.2, con Android Gradle Plugin 9.4.1 y Gradle 9.6.0.
+- Android 7.0 o superior (`minSdk 24`), compilada con el SDK 37.
+- Interfaz en XML con Material 3, y una pantalla en Jetpack Compose.
+- Arquitectura MVVM con ViewModel y LiveData.
+- Retrofit con Gson para llamar a la API.
+- SharedPreferences para recordar la sesión.
+
+**Herramientas**
+
+- IntelliJ IDEA y Android Studio.
+- Git y GitHub, con GitHub Projects como gestor de tareas.
+- Mermaid para los diagramas del README.
+- Google Chrome, para generar los PDF de los manuales.
+
 ## Casos de uso
 
 Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuario registrado**. La sesión se guarda en el móvil, así que al abrir la app no hace falta volver a identificarse.
