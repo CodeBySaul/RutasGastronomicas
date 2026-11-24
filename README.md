@@ -39,20 +39,25 @@ El proyecto tiene dos partes:
 
 Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuario registrado**. La sesión se guarda en el móvil, así que al abrir la app no hace falta volver a identificarse.
 
+![Diagrama de casos de uso](docs/diagramas/casos-de-uso.png)
+
+Las flechas discontinuas «extend» indican acciones opcionales: buscar sobre la lista de rutas y elegir paradas al crear o editar una ruta. Los números del diagrama son los de la tabla.
+
 | Nº | Caso de uso | Actor | Qué ocurre | Si falla |
 |---|---|---|---|---|
 | 1 | Registrarse | Visitante | Escribe nombre, email y contraseña (mínimo 6 caracteres). Se crea la cuenta y entra en la app. | El email ya existe: aviso y no se crea. |
 | 2 | Iniciar sesión | Visitante | Escribe email y contraseña y ve la lista de rutas. | Datos incorrectos: aviso. |
-| 3 | Cerrar sesión | Usuario | Pulsa el icono de salir y vuelve a la pantalla de acceso. | |
-| 4 | Ver las rutas | Usuario | La lista muestra de cada ruta su nombre, temática, ubicación, precio medio, número de paradas y nota media. | Sin conexión con el servidor: aviso. |
-| 5 | Buscar rutas | Usuario | Escribe en el buscador y la lista se filtra por nombre, temática o ubicación. | Sin coincidencias: «No hay rutas que mostrar». |
-| 6 | Ver el detalle de una ruta | Usuario | Pulsa una ruta y ve su descripción, sus paradas y sus valoraciones. | |
-| 7 | Crear una ruta | Usuario | Rellena el formulario, elige las paradas entre los establecimientos (si falta alguno, lo crea desde el mismo diálogo) y guarda. | Faltan nombre, ubicación o temática, o el precio es negativo o no es un número: aviso y no se guarda. |
-| 8 | Editar una ruta | Usuario | Desde el detalle pulsa el lápiz, cambia los datos o las paradas y guarda. | Igual que el caso 7. |
-| 9 | Eliminar una ruta | Usuario | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
-| 10 | Gestionar establecimientos | Usuario | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
-| 11 | Valorar una ruta | Usuario | Desde el detalle pulsa «Valorar», elige de 1 a 5 estrellas y escribe un comentario opcional. La nota media se actualiza. | Ya la había valorado: aviso. Solo se puede valorar una vez cada ruta. |
-| 12 | Eliminar una valoración | Usuario | La papelera solo aparece en sus propias valoraciones, y el servidor comprueba que sea su autor. | Si no lo es, el servidor lo rechaza (403). |
+| 3 | Cerrar sesión | Usuario registrado | Pulsa el icono de salir y vuelve a la pantalla de acceso. | |
+| 4 | Ver las rutas | Usuario registrado | La lista muestra de cada ruta su nombre, temática, ubicación, precio medio, número de paradas y nota media. | Sin conexión con el servidor: aviso. |
+| 5 | Buscar rutas | Usuario registrado | Extiende el caso 4. Escribe en el buscador y la lista se filtra por nombre, temática o ubicación. | Sin coincidencias: «No hay rutas que mostrar». |
+| 6 | Ver el detalle de una ruta | Usuario registrado | Pulsa una ruta y ve su descripción, sus paradas y sus valoraciones. | |
+| 7 | Crear una ruta | Usuario registrado | Rellena el formulario y guarda. Las paradas se eligen en el caso 8. | Faltan nombre, ubicación o temática, o el precio es negativo o no es un número: aviso y no se guarda. |
+| 8 | Elegir paradas | Usuario registrado | Extiende los casos 7 y 9. Marca los establecimientos que forman la ruta. Si falta alguno, pulsa «Nuevo establecimiento» en el mismo diálogo: lo crea y queda marcado. Es opcional: una ruta puede guardarse sin paradas. | Faltan nombre, dirección o tipo del establecimiento nuevo: aviso. |
+| 9 | Editar una ruta | Usuario registrado | Desde el detalle pulsa el lápiz, cambia los datos o las paradas y guarda. | Igual que el caso 7. |
+| 10 | Eliminar una ruta | Usuario registrado | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
+| 11 | Valorar una ruta | Usuario registrado | Desde el detalle pulsa «Valorar», elige de 1 a 5 estrellas y escribe un comentario opcional. La nota media se actualiza. | Ya la había valorado: aviso. Solo se puede valorar una vez cada ruta. |
+| 12 | Eliminar una valoración | Usuario registrado | La papelera solo aparece en sus propias valoraciones, y el servidor comprueba que sea su autor. | Si no lo es, el servidor lo rechaza (403). |
+| 13 | Gestionar establecimientos | Usuario registrado | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
 
 ## Modelo de datos
 

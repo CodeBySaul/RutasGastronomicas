@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="900" viewBox="0 0 1180 900" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="abierta" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10" fill="none" stroke="#000" stroke-width="1.3"/></marker></defs>
+<rect width="1180" height="900" fill="#ffffff"/>
+<rect x="200" y="30" width="760" height="840" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="218" y="56" text-anchor="start" font-size="16" font-weight="bold" fill="#000">Rutas Gastron&#243;micas</text>
+<ellipse cx="360" cy="150" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="360" y="155" text-anchor="middle" font-size="14" fill="#000">1. Registrarse</text>
+<ellipse cx="360" cy="250" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="360" y="255" text-anchor="middle" font-size="14" fill="#000">2. Iniciar sesi&#243;n</text>
+<circle cx="90" cy="170" r="13" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="90" y1="183" x2="90" y2="222" stroke="#000" stroke-width="1.3"/>
+<line x1="64" y1="196" x2="116" y2="196" stroke="#000" stroke-width="1.3"/>
+<line x1="90" y1="222" x2="70" y2="256" stroke="#000" stroke-width="1.3"/>
+<line x1="90" y1="222" x2="110" y2="256" stroke="#000" stroke-width="1.3"/>
+<text x="90" y="278" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Visitante</text>
+<line x1="112" y1="196" x2="235" y2="150" stroke="#000" stroke-width="1.3"/>
+<line x1="112" y1="196" x2="235" y2="250" stroke="#000" stroke-width="1.3"/>
+<circle cx="1070" cy="440" r="13" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<line x1="1070" y1="453" x2="1070" y2="492" stroke="#000" stroke-width="1.3"/>
+<line x1="1044" y1="466" x2="1096" y2="466" stroke="#000" stroke-width="1.3"/>
+<line x1="1070" y1="492" x2="1050" y2="526" stroke="#000" stroke-width="1.3"/>
+<line x1="1070" y1="492" x2="1090" y2="526" stroke="#000" stroke-width="1.3"/>
+<text x="1070" y="548" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">Usuario</text>
+<text x="1070" y="566" text-anchor="middle" font-size="14" font-weight="bold" fill="#000">registrado</text>
+<line x1="1046" y1="466" x2="895" y2="110" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="182" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="254" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="326" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="398" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="470" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="542" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="614" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="686" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="758" stroke="#000" stroke-width="1.3"/>
+<line x1="1046" y1="466" x2="895" y2="830" stroke="#000" stroke-width="1.3"/>
+<ellipse cx="770" cy="110" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="115" text-anchor="middle" font-size="14" fill="#000">3. Cerrar sesi&#243;n</text>
+<ellipse cx="770" cy="182" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="187" text-anchor="middle" font-size="14" fill="#000">4. Ver las rutas</text>
+<ellipse cx="770" cy="254" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="259" text-anchor="middle" font-size="14" fill="#000">5. Buscar rutas</text>
+<ellipse cx="770" cy="326" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="331" text-anchor="middle" font-size="14" fill="#000">6. Ver el detalle de una ruta</text>
+<ellipse cx="770" cy="398" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="403" text-anchor="middle" font-size="14" fill="#000">7. Crear una ruta</text>
+<ellipse cx="770" cy="470" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="475" text-anchor="middle" font-size="14" fill="#000">8. Elegir paradas</text>
+<ellipse cx="770" cy="542" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="547" text-anchor="middle" font-size="14" fill="#000">9. Editar una ruta</text>
+<ellipse cx="770" cy="614" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="619" text-anchor="middle" font-size="14" fill="#000">10. Eliminar una ruta</text>
+<ellipse cx="770" cy="686" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="691" text-anchor="middle" font-size="14" fill="#000">11. Valorar una ruta</text>
+<ellipse cx="770" cy="758" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="763" text-anchor="middle" font-size="14" fill="#000">12. Eliminar una valoraci&#243;n</text>
+<ellipse cx="770" cy="830" rx="125" ry="27" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="770" y="835" text-anchor="middle" font-size="14" fill="#000">13. Gestionar establecimientos</text>
+<path d="M 645,254 C 585,254 585,182 645,182" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+<text x="589" y="222" text-anchor="end" font-size="12" font-style="italic" fill="#000">&#171;extend&#187;</text>
+<path d="M 645,470 C 585,470 585,398 645,398" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+<text x="589" y="438" text-anchor="end" font-size="12" font-style="italic" fill="#000">&#171;extend&#187;</text>
+<path d="M 645,470 C 585,470 585,542 645,542" fill="none" stroke="#000" stroke-width="1.3" stroke-dasharray="6,4" marker-end="url(#abierta)"/>
+<text x="589" y="510" text-anchor="end" font-size="12" font-style="italic" fill="#000">&#171;extend&#187;</text>
+</svg>
