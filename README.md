@@ -58,21 +58,15 @@ Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuar
 
 ### Esquema entidad-relación
 
-```mermaid
-flowchart LR
-    U[USUARIO] ---|1| R1{realiza} ---|N| V[VALORACION]
-    R[RUTA] ---|1| R2{recibe} ---|N| V
-    R ---|N| R3{incluye} ---|M| E[ESTABLECIMIENTO]
+![Esquema entidad-relación](docs/diagramas/esquema-er.png)
 
-    U --- u1([id - clave]) & u2([nombre]) & u3([email]) & u4([password])
-    R --- r1([id - clave]) & r2([nombre]) & r3([descripcion]) & r4([ubicacion]) & r5([tematica]) & r6([precio_medio])
-    E --- e1([id - clave]) & e2([nombre]) & e3([direccion]) & e4([tipo]) & e5([especialidad])
-    V --- v1([id - clave]) & v2([puntuacion]) & v3([comentario]) & v4([fecha])
-```
+Notación: cada rectángulo es una entidad y cada rombo, una relación. El atributo en negrita y subrayado es la clave primaria. El par `(mín,máx)` junto a una entidad indica con cuántas ocurrencias de esa entidad se puede relacionar una sola ocurrencia de la otra, y `(1:N)` o `(N:M)` es el tipo de la relación.
 
-- Un usuario realiza muchas valoraciones y cada valoración es de un solo usuario (1:N).
-- Una ruta recibe muchas valoraciones y cada valoración es de una sola ruta (1:N).
-- Una ruta incluye varios establecimientos (sus paradas) y un establecimiento puede estar en varias rutas (N:M).
+| Relación | Tipo | Cardinalidades | Cómo se lee |
+|---|---|---|---|
+| Realiza | 1:N | Usuario (1,1), Valoracion (0,n) | Cada valoración la hace un usuario, y un usuario puede hacer de 0 a n valoraciones. |
+| Recibe | 1:N | Ruta (1,1), Valoracion (0,n) | Cada valoración es de una ruta, y una ruta puede recibir de 0 a n valoraciones. |
+| Incluye | N:M | Ruta (0,n), Establecimiento (0,n) | Una ruta puede tener de 0 a n paradas, y un establecimiento puede estar en de 0 a n rutas. |
 
 ### Diagrama UML de clases
 

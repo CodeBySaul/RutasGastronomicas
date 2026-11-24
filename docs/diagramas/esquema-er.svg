@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 160 1240 700" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="flecha" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,4.5 L0,9 z" fill="#000"/></marker></defs>
+<rect x="0" y="160" width="1240" height="700" fill="#ffffff"/>
+<rect x="80" y="311" width="140" height="58" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="150" y="345" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">USUARIO</text>
+<rect x="495" y="311" width="140" height="58" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="565" y="345" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">VALORACION</text>
+<rect x="940" y="311" width="140" height="58" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="1010" y="345" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">RUTA</text>
+<rect x="910" y="691" width="200" height="58" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="1010" y="725" text-anchor="middle" font-size="15" font-weight="bold" fill="#000">ESTABLECIMIENTO</text>
+<polygon points="298,340 360,304 422,340 360,376" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="360" y="345" text-anchor="middle" font-size="14" fill="#000">Realiza</text>
+<polygon points="738,340 800,304 862,340 800,376" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="800" y="345" text-anchor="middle" font-size="14" fill="#000">Recibe</text>
+<polygon points="948,530 1010,494 1072,530 1010,566" fill="#fff" stroke="#000" stroke-width="1.5"/>
+<text x="1010" y="535" text-anchor="middle" font-size="14" fill="#000">Incluye</text>
+<line x1="298" y1="340" x2="220" y2="340" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<line x1="422" y1="340" x2="495" y2="340" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<line x1="738" y1="340" x2="635" y2="340" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<line x1="862" y1="340" x2="940" y2="340" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<line x1="1010" y1="494" x2="1010" y2="369" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<line x1="1010" y1="566" x2="1010" y2="691" stroke="#000" stroke-width="1.3" marker-end="url(#flecha)"/>
+<text x="259" y="330" text-anchor="middle" font-size="13" fill="#000">(1,1)</text>
+<text x="458" y="330" text-anchor="middle" font-size="13" fill="#000">(0,n)</text>
+<text x="686" y="330" text-anchor="middle" font-size="13" fill="#000">(0,n)</text>
+<text x="901" y="330" text-anchor="middle" font-size="13" fill="#000">(1,1)</text>
+<text x="1020" y="402" text-anchor="start" font-size="13" fill="#000">(0,n)</text>
+<text x="1020" y="678" text-anchor="start" font-size="13" fill="#000">(0,n)</text>
+<text x="360" y="288" text-anchor="middle" font-size="13" fill="#000">(1:N)</text>
+<text x="800" y="288" text-anchor="middle" font-size="13" fill="#000">(1:N)</text>
+<text x="1084" y="535" text-anchor="start" font-size="13" fill="#000">(N:M)</text>
+<line x1="95" y1="311" x2="40" y2="232" stroke="#000" stroke-width="1.3"/>
+<text x="40" y="225" text-anchor="middle" font-size="14" font-weight="bold" text-decoration="underline" fill="#000">id</text>
+<line x1="125" y1="311" x2="105" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="105" y="183" text-anchor="middle" font-size="14" fill="#000">nombre</text>
+<line x1="175" y1="311" x2="195" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="195" y="183" text-anchor="middle" font-size="14" fill="#000">email</text>
+<line x1="205" y1="311" x2="260" y2="232" stroke="#000" stroke-width="1.3"/>
+<text x="260" y="225" text-anchor="middle" font-size="14" fill="#000">password</text>
+<line x1="520" y1="311" x2="455" y2="232" stroke="#000" stroke-width="1.3"/>
+<text x="455" y="225" text-anchor="middle" font-size="14" font-weight="bold" text-decoration="underline" fill="#000">id</text>
+<line x1="545" y1="311" x2="520" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="520" y="183" text-anchor="middle" font-size="14" fill="#000">puntuacion</text>
+<line x1="585" y1="311" x2="610" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="610" y="183" text-anchor="middle" font-size="14" fill="#000">comentario</text>
+<line x1="610" y1="311" x2="675" y2="232" stroke="#000" stroke-width="1.3"/>
+<text x="675" y="225" text-anchor="middle" font-size="14" fill="#000">fecha</text>
+<line x1="950" y1="311" x2="825" y2="235" stroke="#000" stroke-width="1.3"/>
+<text x="825" y="228" text-anchor="middle" font-size="14" font-weight="bold" text-decoration="underline" fill="#000">id</text>
+<line x1="972" y1="311" x2="900" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="900" y="183" text-anchor="middle" font-size="14" fill="#000">nombre</text>
+<line x1="994" y1="311" x2="975" y2="235" stroke="#000" stroke-width="1.3"/>
+<text x="975" y="228" text-anchor="middle" font-size="14" fill="#000">precio_medio</text>
+<line x1="1016" y1="311" x2="1045" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="1045" y="183" text-anchor="middle" font-size="14" fill="#000">descripcion</text>
+<line x1="1040" y1="311" x2="1120" y2="235" stroke="#000" stroke-width="1.3"/>
+<text x="1120" y="228" text-anchor="middle" font-size="14" fill="#000">ubicacion</text>
+<line x1="1074" y1="311" x2="1195" y2="190" stroke="#000" stroke-width="1.3"/>
+<text x="1195" y="183" text-anchor="middle" font-size="14" fill="#000">tematica</text>
+<line x1="910" y1="700" x2="815" y2="630" stroke="#000" stroke-width="1.3"/>
+<text x="809" y="635" text-anchor="end" font-size="14" font-weight="bold" text-decoration="underline" fill="#000">id</text>
+<line x1="910" y1="710" x2="815" y2="675" stroke="#000" stroke-width="1.3"/>
+<text x="809" y="680" text-anchor="end" font-size="14" fill="#000">nombre</text>
+<line x1="910" y1="720" x2="815" y2="720" stroke="#000" stroke-width="1.3"/>
+<text x="809" y="725" text-anchor="end" font-size="14" fill="#000">direccion</text>
+<line x1="910" y1="730" x2="815" y2="765" stroke="#000" stroke-width="1.3"/>
+<text x="809" y="770" text-anchor="end" font-size="14" fill="#000">tipo</text>
+<line x1="910" y1="740" x2="815" y2="810" stroke="#000" stroke-width="1.3"/>
+<text x="809" y="815" text-anchor="end" font-size="14" fill="#000">especialidad</text>
+</svg>
