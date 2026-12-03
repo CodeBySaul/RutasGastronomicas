@@ -7,6 +7,17 @@ Lo he dividido en dos partes:
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
 
+## Funcionalidades
+
+El sistema tiene una app Android, una API REST y una base de datos MariaDB. La app pide los datos a la API y la API los lee y los guarda en la base de datos. Desde la app se puede:
+
+- Registrarse, iniciar sesión y cerrar sesión.
+- Ver las rutas y buscarlas por nombre, temática o ubicación.
+- Ver el detalle de una ruta, con sus paradas y valoraciones.
+- Crear, editar y eliminar rutas, y elegir sus paradas.
+- Ver, crear, editar y eliminar establecimientos.
+- Valorar una ruta de 1 a 5 estrellas y eliminar la valoración propia.
+
 ## Tecnologías
 
 **Backend (`backend/`)**
@@ -211,6 +222,33 @@ Tengo un repositorio por entidad en el paquete `repositories`. Son interfaces qu
 - **`@JsonIgnore`** en `password`, en los lados inversos y en `Valoracion.ruta`. Si no, al generar el JSON la ruta incluiría sus valoraciones, cada valoración su ruta, y así sin parar.
 - **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` no son columnas de `Ruta`: se calculan con la lista de valoraciones y salen en el JSON.
 - **Carga perezosa.** Las listas solo se leen de la base de datos cuando hacen falta. Con `spring.jpa.open-in-view=true` la sesión de Hibernate sigue abierta mientras se genera el JSON y se pueden leer.
+
+## App Android
+
+Está en `android/`, escrita en Kotlin.
+
+| Actividad | Interfaz | Para qué sirve |
+|---|---|---|
+| `LoginActivity` | XML | Iniciar sesión |
+| `RegistroActivity` | XML | Crear una cuenta |
+| `RutasActivity` | XML | Listar y buscar rutas |
+| `FormularioRutaActivity` | XML | Crear y editar una ruta |
+| `DetalleRutaActivity` | Jetpack Compose | Ver, valorar y eliminar una ruta |
+| `EstablecimientosActivity` | XML | Gestionar los establecimientos |
+
+**CRUD**
+
+| Datos | Crear | Leer | Modificar | Eliminar |
+|---|---|---|---|---|
+| Rutas | Sí | Sí | Sí | Sí |
+| Establecimientos | Sí | Sí | Sí | Sí |
+| Valoraciones | Sí | Sí | No | Sí |
+
+**Arquitectura MVVM**
+
+- `model`: las clases de datos y de las peticiones.
+- `ui`: las actividades (la vista) y sus `ViewModel`, que guardan el estado en `LiveData`.
+- `data`: `Repositorio`, la interfaz de Retrofit (`ApiService`) y la sesión.
 
 ## Pruebas con la base de datos
 
