@@ -40,9 +40,9 @@ public class EstablecimientoService {
         return repositorio.save(establecimiento);
     }
 
-    // Ruta es el lado que controla la relación N:M, así que antes de borrar
-    // el establecimiento hay que quitarlo de todas las rutas que lo incluyen.
-    // Al estar en una transacción, Hibernate guarda esos cambios al terminar.
+    // Antes de borrar el establecimiento hay que quitarlo de las rutas que lo incluyen,
+    // porque la tabla intermedia la gestiona Ruta. Como el método es @Transactional,
+    // los cambios en esas rutas se guardan solos al terminar.
     @Transactional
     public void eliminar(Integer id) {
         Establecimiento establecimiento = obtener(id);

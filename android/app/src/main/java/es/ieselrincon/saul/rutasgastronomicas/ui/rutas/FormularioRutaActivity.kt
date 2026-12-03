@@ -46,7 +46,7 @@ class FormularioRutaActivity : AppCompatActivity() {
         viewModel.cargar(idRuta)
 
         // Al editar, se rellenan los campos con los datos de la ruta.
-        // Solo la primera vez, para no pisar lo escrito si se gira la pantalla.
+        // Solo la primera vez, para no borrar lo escrito si se gira la pantalla.
         val primeraVez = savedInstanceState == null
         viewModel.ruta.observe(this) { ruta ->
             if (primeraVez) {

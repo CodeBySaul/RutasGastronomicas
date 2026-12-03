@@ -56,6 +56,15 @@
     <string name="ruta_eliminada">Ruta eliminada</string>
     <string name="eliminar_valoracion">Eliminar mi valoración</string>
 
+    <string name="editar_valoracion">Editar mi valoración</string>
+
+    <!-- Mi cuenta -->
+    <string name="mi_cuenta">Mi cuenta</string>
+    <string name="password_nueva">Contraseña nueva (opcional)</string>
+    <string name="cuenta_guardada">Cuenta actualizada</string>
+    <string name="eliminar_cuenta">Eliminar cuenta</string>
+    <string name="confirmar_eliminar_cuenta">Se borrarán también tus valoraciones. ¿Seguro?</string>
+
     <!-- Establecimientos -->
     <string name="nuevo_establecimiento">Nuevo establecimiento</string>
     <string name="editar_establecimiento">Editar establecimiento</string>

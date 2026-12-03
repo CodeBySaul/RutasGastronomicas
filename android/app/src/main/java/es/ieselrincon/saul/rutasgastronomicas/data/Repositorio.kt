@@ -4,6 +4,7 @@ import android.util.Log
 import es.ieselrincon.saul.rutasgastronomicas.model.Establecimiento
 import es.ieselrincon.saul.rutasgastronomicas.model.EstablecimientoPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.LoginPeticion
+import es.ieselrincon.saul.rutasgastronomicas.model.PerfilPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.RegistroPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.Ruta
 import es.ieselrincon.saul.rutasgastronomicas.model.RutaPeticion
@@ -26,6 +27,13 @@ class Repositorio {
 
     suspend fun iniciarSesion(email: String, password: String): Resultado<Usuario> =
         llamar { api.iniciarSesion(LoginPeticion(email, password)) }
+
+    suspend fun obtenerUsuario(id: Int): Resultado<Usuario> = llamar { api.obtenerUsuario(id) }
+
+    suspend fun actualizarUsuario(id: Int, datos: PerfilPeticion): Resultado<Usuario> =
+        llamar { api.actualizarUsuario(id, datos) }
+
+    suspend fun eliminarUsuario(id: Int): Resultado<Unit> = llamarSinDatos { api.eliminarUsuario(id) }
 
     // ----- Rutas -----
     suspend fun listarRutas(): Resultado<List<Ruta>> = llamar { api.listarRutas() }
@@ -61,6 +69,9 @@ class Repositorio {
 
     suspend fun crearValoracion(idRuta: Int, datos: ValoracionPeticion): Resultado<Valoracion> =
         llamar { api.crearValoracion(idRuta, datos) }
+
+    suspend fun actualizarValoracion(id: Int, datos: ValoracionPeticion): Resultado<Valoracion> =
+        llamar { api.actualizarValoracion(id, datos) }
 
     suspend fun eliminarValoracion(id: Int, idUsuario: Int): Resultado<Unit> =
         llamarSinDatos { api.eliminarValoracion(id, idUsuario) }

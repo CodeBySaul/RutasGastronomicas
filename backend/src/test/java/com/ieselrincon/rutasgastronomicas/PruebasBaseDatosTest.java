@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-// Pruebas iniciales con la base de datos. Se ejecutan contra la MariaDB real
+// Pruebas con la base de datos. Se ejecutan contra la MariaDB real
 // configurada en application.properties, y cada prueba borra lo que crea.
 @SpringBootTest
 class PruebasBaseDatosTest {
@@ -67,19 +67,19 @@ class PruebasBaseDatosTest {
 
     @Test
     void crudCompleto() {
-        // Create
+        // Crear
         Ruta creada = rutas.save(new Ruta(MARCA + " crud", "Descripción inicial",
                 "Arucas", "Prueba", 12.5));
         Integer id = creada.getId();
         System.out.println("CREAR: id " + id + ", precio " + creada.getPrecioMedio());
 
-        // Read
+        // Leer
         Ruta leida = rutas.findById(id).orElseThrow();
         System.out.println("LEER: " + leida.getNombre());
         assertEquals(MARCA + " crud", leida.getNombre());
         assertEquals(12.5, leida.getPrecioMedio(), 0.001);
 
-        // Update
+        // Modificar
         leida.setDescripcion("Descripción cambiada");
         leida.setPrecioMedio(15.0);
         rutas.save(leida);
@@ -89,7 +89,7 @@ class PruebasBaseDatosTest {
         assertEquals(15.0, actualizada.getPrecioMedio(), 0.001);
         assertEquals("Descripción cambiada", actualizada.getDescripcion());
 
-        // Delete
+        // Eliminar
         rutas.delete(actualizada);
         System.out.println("ELIMINAR: ¿sigue existiendo? " + rutas.findById(id).isPresent());
         assertTrue(rutas.findById(id).isEmpty());

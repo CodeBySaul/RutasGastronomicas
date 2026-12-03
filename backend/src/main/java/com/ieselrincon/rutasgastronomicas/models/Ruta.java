@@ -53,7 +53,7 @@ public class Ruta {
     @Column(name = "precio_medio", nullable = false)
     private Double precioMedio;
 
-    // Relación N:M. Ruta es el lado que controla la relación:
+    // Relación N:M. Se configura aquí, en Ruta (el lado propietario):
     // aquí se define la tabla intermedia ruta_establecimiento.
     // Es un Set para que un establecimiento no se repita en la misma ruta.
     @ManyToMany
@@ -64,7 +64,7 @@ public class Ruta {
     @OrderBy("nombre")
     private Set<Establecimiento> establecimientos = new HashSet<>();
 
-    // "ruta" es el atributo de Valoracion que controla la relación.
+    // La clave ajena (ruta_id) está en Valoracion, en su atributo "ruta".
     // Las más recientes salen primero.
     @JsonIgnore
     @OneToMany(mappedBy = "ruta")

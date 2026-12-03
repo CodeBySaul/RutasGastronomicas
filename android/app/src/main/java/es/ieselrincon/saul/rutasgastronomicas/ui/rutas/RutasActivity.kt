@@ -20,6 +20,7 @@ import es.ieselrincon.saul.rutasgastronomicas.data.Sesion
 import es.ieselrincon.saul.rutasgastronomicas.ui.ajustarABarrasDelSistema
 import es.ieselrincon.saul.rutasgastronomicas.ui.establecimientos.EstablecimientosActivity
 import es.ieselrincon.saul.rutasgastronomicas.ui.login.LoginActivity
+import es.ieselrincon.saul.rutasgastronomicas.ui.perfil.PerfilActivity
 
 class RutasActivity : AppCompatActivity() {
     private val viewModel: RutasViewModel by viewModels()
@@ -43,6 +44,10 @@ class RutasActivity : AppCompatActivity() {
             when (opcion.itemId) {
                 R.id.menuEstablecimientos -> {
                     startActivity(Intent(this, EstablecimientosActivity::class.java))
+                    true
+                }
+                R.id.menuCuenta -> {
+                    startActivity(Intent(this, PerfilActivity::class.java))
                     true
                 }
                 R.id.menuCerrarSesion -> {
@@ -86,6 +91,8 @@ class RutasActivity : AppCompatActivity() {
     // por si se ha creado, editado o borrado una ruta en otra pantalla.
     override fun onResume() {
         super.onResume()
+        findViewById<MaterialToolbar>(R.id.toolbar).subtitle =
+            getString(R.string.hola_usuario, Sesion(this).nombreUsuario())
         viewModel.cargar()
     }
 }

@@ -16,8 +16,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 // Se ejecuta al arrancar la aplicación. Si la base de datos está vacía,
-// Inserta datos de ejemplo para que la app tenga contenido desde el principio.
-// Los establecimientos me los he inventado.
+// inserta datos de ejemplo para que la app tenga contenido desde el principio.
+// Los establecimientos son inventados.
 @Component
 public class DatosIniciales implements CommandLineRunner {
     private final UsuarioService usuarioService;

@@ -45,6 +45,18 @@ public class ValoracionService {
         return valoraciones.save(valoracion);
     }
 
+    // Solo el autor puede modificar la puntuación y el comentario.
+    public Valoracion actualizar(Integer id, ValoracionRequest datos) {
+        Valoracion valoracion = valoraciones.findById(id)
+                .orElseThrow(() -> new NoEncontradoException("No existe la valoración " + id));
+        if (!valoracion.getUsuario().getId().equals(datos.getUsuarioId())) {
+            throw new PermisoDenegadoException("Solo el autor puede modificar su valoración");
+        }
+        valoracion.setPuntuacion(datos.getPuntuacion());
+        valoracion.setComentario(datos.getComentario());
+        return valoraciones.save(valoracion);
+    }
+
     // Solo el autor de la valoración puede eliminarla.
     public void eliminar(Integer id, Integer idUsuario) {
         Valoracion valoracion = valoraciones.findById(id)

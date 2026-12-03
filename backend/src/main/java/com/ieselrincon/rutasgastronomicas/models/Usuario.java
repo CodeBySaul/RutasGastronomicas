@@ -29,7 +29,7 @@ public class Usuario {
     @Column(name = "password", length = 100, nullable = false)
     private String password;
 
-    // "usuario" es el atributo de Valoracion que controla la relación.
+    // La clave ajena (usuario_id) está en Valoracion, en su atributo "usuario".
     @JsonIgnore
     @OneToMany(mappedBy = "usuario")
     private List<Valoracion> valoraciones = new ArrayList<>();

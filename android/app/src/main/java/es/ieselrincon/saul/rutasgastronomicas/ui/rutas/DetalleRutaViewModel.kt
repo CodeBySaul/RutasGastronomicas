@@ -52,6 +52,16 @@ class DetalleRutaViewModel : ViewModel() {
         }
     }
 
+    fun editarValoracion(idValoracion: Int, idUsuario: Int, puntuacion: Int, comentario: String) {
+        val datos = ValoracionPeticion(idUsuario, puntuacion, comentario.ifBlank { null })
+        viewModelScope.launch {
+            when (val resultado = repositorio.actualizarValoracion(idValoracion, datos)) {
+                is Resultado.Exito -> cargar(idRuta)
+                is Resultado.Error -> _error.value = resultado.mensaje
+            }
+        }
+    }
+
     fun eliminarValoracion(idValoracion: Int, idUsuario: Int) {
         viewModelScope.launch {
             when (val resultado = repositorio.eliminarValoracion(idValoracion, idUsuario)) {

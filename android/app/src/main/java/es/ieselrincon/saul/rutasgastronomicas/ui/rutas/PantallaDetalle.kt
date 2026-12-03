@@ -71,6 +71,7 @@ fun PantallaDetalle(
     // Estado propio de la pantalla: qué diálogo está abierto.
     var mostrarValorar by remember { mutableStateOf(false) }
     var mostrarEliminar by remember { mutableStateOf(false) }
+    var valoracionEditada by remember { mutableStateOf<Valoracion?>(null) }
 
     Scaffold(
         topBar = {
@@ -162,6 +163,7 @@ fun PantallaDetalle(
                     TarjetaValoracion(
                         valoracion = valoracion,
                         esMia = valoracion.usuario.id == idUsuario,
+                        onEditar = { valoracionEditada = valoracion },
                         onEliminar = { viewModel.eliminarValoracion(valoracion.id, idUsuario) }
                     )
                 }
@@ -175,6 +177,20 @@ fun PantallaDetalle(
             onAceptar = { puntuacion, comentario ->
                 viewModel.valorar(idUsuario, puntuacion, comentario)
                 mostrarValorar = false
+            }
+        )
+    }
+
+    // El mismo diálogo sirve para editar: se abre con los datos actuales.
+    valoracionEditada?.let { valoracion ->
+        DialogoValorar(
+            titulo = stringResource(R.string.editar_valoracion),
+            puntuacionInicial = valoracion.puntuacion,
+            comentarioInicial = valoracion.comentario ?: "",
+            onCancelar = { valoracionEditada = null },
+            onAceptar = { puntuacion, comentario ->
+                viewModel.editarValoracion(valoracion.id, idUsuario, puntuacion, comentario)
+                valoracionEditada = null
             }
         )
     }
@@ -295,7 +311,12 @@ fun TarjetaEstablecimiento(establecimiento: Establecimiento) {
 }
 
 @Composable
-fun TarjetaValoracion(valoracion: Valoracion, esMia: Boolean, onEliminar: () -> Unit) {
+fun TarjetaValoracion(
+    valoracion: Valoracion,
+    esMia: Boolean,
+    onEditar: () -> Unit,
+    onEliminar: () -> Unit
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = Tarjeta),
@@ -319,8 +340,15 @@ fun TarjetaValoracion(valoracion: Valoracion, esMia: Boolean, onEliminar: () -> 
                 Spacer(modifier = Modifier.height(4.dp))
                 TextoSecundario(valoracion.fecha)
             }
-            // Solo el autor puede borrar su valoración.
+            // Solo el autor puede modificar o borrar su valoración.
             if (esMia) {
+                IconButton(onClick = onEditar) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_editar),
+                        contentDescription = stringResource(R.string.editar_valoracion),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
                 IconButton(onClick = onEliminar) {
                     Icon(
                         painter = painterResource(R.drawable.ic_eliminar),
@@ -362,13 +390,19 @@ fun Estrellas(puntuacion: Int, grande: Boolean = false, onElegir: ((Int) -> Unit
 }
 
 @Composable
-fun DialogoValorar(onCancelar: () -> Unit, onAceptar: (Int, String) -> Unit) {
-    var puntuacion by remember { mutableIntStateOf(5) }
-    var comentario by remember { mutableStateOf("") }
+fun DialogoValorar(
+    titulo: String = stringResource(R.string.valorar_ruta),
+    puntuacionInicial: Int = 5,
+    comentarioInicial: String = "",
+    onCancelar: () -> Unit,
+    onAceptar: (Int, String) -> Unit
+) {
+    var puntuacion by remember { mutableIntStateOf(puntuacionInicial) }
+    var comentario by remember { mutableStateOf(comentarioInicial) }
 
     AlertDialog(
         onDismissRequest = onCancelar,
-        title = { Text(stringResource(R.string.valorar_ruta)) },
+        title = { Text(titulo) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Estrellas(puntuacion = puntuacion, grande = true, onElegir = { puntuacion = it })

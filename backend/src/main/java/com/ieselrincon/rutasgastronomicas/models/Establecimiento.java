@@ -41,7 +41,7 @@ public class Establecimiento {
     @Column(name = "especialidad", length = 150)
     private String especialidad;
 
-    // Lado inverso de la relación N:M: la tabla intermedia se define en Ruta.
+    // Rutas en las que aparece. La tabla intermedia de esta relación N:M se define en Ruta.
     @JsonIgnore
     @ManyToMany(mappedBy = "establecimientos")
     private Set<Ruta> rutas = new HashSet<>();

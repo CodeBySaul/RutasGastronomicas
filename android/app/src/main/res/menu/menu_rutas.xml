@@ -7,6 +7,11 @@
         android:title="@string/establecimientos"
         app:showAsAction="ifRoom" />
     <item
+        android:id="@+id/menuCuenta"
+        android:icon="@drawable/ic_persona"
+        android:title="@string/mi_cuenta"
+        app:showAsAction="ifRoom" />
+    <item
         android:id="@+id/menuCerrarSesion"
         android:icon="@drawable/ic_salir"
         android:title="@string/cerrar_sesion"

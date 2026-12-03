@@ -13,7 +13,10 @@ import kotlinx.coroutines.launch
 class LoginViewModel : ViewModel() {
     private val repositorio = Repositorio()
 
-    // La versión con "_" se modifica aquí dentro; la pantalla solo puede leer la otra.
+    // Hay dos variables para cada dato.
+    // _usuario: aquí el ViewModel guarda el dato.
+    // usuario: aquí la pantalla lo lee, pero no puede cambiarlo.
+    // Con "error" y "cargando" pasa lo mismo.
     private val _usuario = MutableLiveData<Usuario>()
     val usuario: LiveData<Usuario> = _usuario
 

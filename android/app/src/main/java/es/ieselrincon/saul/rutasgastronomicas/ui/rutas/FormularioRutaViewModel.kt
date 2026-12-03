@@ -86,7 +86,8 @@ class FormularioRutaViewModel : ViewModel() {
         }
     }
 
-    // La pantalla ya ha reaccionado al aviso: se apaga para que no se repita.
+    // La pantalla llama a esta función después de volver a abrir el diálogo
+    // de paradas, para que no se abra otra vez (por ejemplo al girar el móvil).
     fun establecimientoCreadoAtendido() {
         _establecimientoCreado.value = false
     }

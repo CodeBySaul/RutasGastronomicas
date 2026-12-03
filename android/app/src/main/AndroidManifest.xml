@@ -4,7 +4,7 @@
     <!-- La app se comunica con el backend por la red. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- Desde Android 16/17 hace falta este permiso para conectar con equipos de la
+    <!-- En las versiones nuevas de Android hace falta este permiso para conectar con equipos de la
          red local, como el ordenador donde se ejecuta el backend. Se pide al abrir la app. -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
@@ -47,6 +47,10 @@
         <activity
             android:name=".ui.establecimientos.EstablecimientosActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.perfil.PerfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

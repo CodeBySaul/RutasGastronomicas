@@ -3,6 +3,7 @@ package es.ieselrincon.saul.rutasgastronomicas.data
 import es.ieselrincon.saul.rutasgastronomicas.model.Establecimiento
 import es.ieselrincon.saul.rutasgastronomicas.model.EstablecimientoPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.LoginPeticion
+import es.ieselrincon.saul.rutasgastronomicas.model.PerfilPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.RegistroPeticion
 import es.ieselrincon.saul.rutasgastronomicas.model.Ruta
 import es.ieselrincon.saul.rutasgastronomicas.model.RutaPeticion
@@ -28,6 +29,15 @@ interface ApiService {
 
     @POST("usuarios/login")
     suspend fun iniciarSesion(@Body datos: LoginPeticion): Response<Usuario>
+
+    @GET("usuarios/{id}")
+    suspend fun obtenerUsuario(@Path("id") id: Int): Response<Usuario>
+
+    @PUT("usuarios/{id}")
+    suspend fun actualizarUsuario(@Path("id") id: Int, @Body datos: PerfilPeticion): Response<Usuario>
+
+    @DELETE("usuarios/{id}")
+    suspend fun eliminarUsuario(@Path("id") id: Int): Response<Unit>
 
     // ----- Rutas -----
     @GET("rutas")
@@ -71,6 +81,9 @@ interface ApiService {
 
     @POST("rutas/{id}/valoraciones")
     suspend fun crearValoracion(@Path("id") idRuta: Int, @Body datos: ValoracionPeticion): Response<Valoracion>
+
+    @PUT("valoraciones/{id}")
+    suspend fun actualizarValoracion(@Path("id") id: Int, @Body datos: ValoracionPeticion): Response<Valoracion>
 
     // El backend solo deja eliminar una valoración a su autor, por eso se envía el usuario.
     @DELETE("valoraciones/{id}")

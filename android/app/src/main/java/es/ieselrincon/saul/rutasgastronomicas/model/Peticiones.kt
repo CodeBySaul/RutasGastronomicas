@@ -13,6 +13,13 @@ data class RegistroPeticion(
     val password: String
 )
 
+// Si password es null, Gson no lo envía y la contraseña no cambia.
+data class PerfilPeticion(
+    val nombre: String,
+    val email: String,
+    val password: String?
+)
+
 data class RutaPeticion(
     val nombre: String,
     val descripcion: String?,

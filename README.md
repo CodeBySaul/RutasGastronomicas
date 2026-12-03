@@ -16,7 +16,8 @@ El sistema tiene una app Android, una API REST y una base de datos MariaDB. La a
 - Ver el detalle de una ruta, con sus paradas y valoraciones.
 - Crear, editar y eliminar rutas, y elegir sus paradas.
 - Ver, crear, editar y eliminar establecimientos.
-- Valorar una ruta de 1 a 5 estrellas y eliminar la valoración propia.
+- Valorar una ruta de 1 a 5 estrellas, y editar o eliminar la valoración propia.
+- Ver, editar y eliminar la cuenta propia.
 
 ## Tecnologías
 
@@ -66,8 +67,11 @@ Las flechas discontinuas «extend» marcan lo que es opcional: se puede buscar o
 | 9 | Editar una ruta | Usuario registrado | Desde el detalle pulsa el lápiz, cambia los datos o las paradas y guarda. | Igual que el caso 7. |
 | 10 | Eliminar una ruta | Usuario registrado | Desde el detalle pulsa la papelera y confirma. Se borran la ruta y sus valoraciones; los establecimientos se conservan. | |
 | 11 | Valorar una ruta | Usuario registrado | Desde el detalle pulsa «Valorar», elige de 1 a 5 estrellas y escribe un comentario opcional. La nota media se actualiza. | Ya la había valorado: aviso. Solo se puede valorar una vez cada ruta. |
-| 12 | Eliminar una valoración | Usuario registrado | La papelera solo aparece en sus propias valoraciones, y el servidor comprueba que sea su autor. | Si no lo es, el servidor lo rechaza (403). |
-| 13 | Gestionar establecimientos | Usuario registrado | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
+| 12 | Editar una valoración | Usuario registrado | El lápiz solo aparece en sus propias valoraciones. Cambia las estrellas o el comentario y la nota media se actualiza. | Si no es su autor, el servidor lo rechaza (403). |
+| 13 | Eliminar una valoración | Usuario registrado | La papelera solo aparece en sus propias valoraciones, y el servidor comprueba que sea su autor. | Si no lo es, el servidor lo rechaza (403). |
+| 14 | Gestionar establecimientos | Usuario registrado | Con el icono de cubiertos ve la lista y puede crear, editar y eliminar. Al eliminar uno, desaparece de todas las rutas que lo incluían. | Faltan nombre, dirección o tipo: aviso. |
+| 15 | Ver y editar mi cuenta | Usuario registrado | Con el icono de persona ve su nombre y su email, los cambia y guarda. La contraseña solo cambia si escribe una nueva. | Datos no válidos o email de otra cuenta: aviso y no se guarda. |
+| 16 | Eliminar mi cuenta | Usuario registrado | En «Mi cuenta» pulsa «Eliminar cuenta» y confirma. Se borran la cuenta y sus valoraciones y vuelve a la pantalla de acceso. | |
 
 ## Modelo de datos
 
@@ -217,7 +221,7 @@ Tengo un repositorio por entidad en el paquete `repositories`. Son interfaces qu
 
 ### Decisiones del mapeo
 
-- **No uso `cascade`.** Prefiero borrar a mano lo que depende, para que se vea qué se elimina. `RutaService.eliminar` borra primero las valoraciones de la ruta, y `EstablecimientoService.eliminar` quita el establecimiento de las rutas donde aparece antes de borrarlo. Los dos métodos son `@Transactional`: o se hace todo o no se hace nada.
+- **No uso `cascade`.** Prefiero borrar a mano lo que depende, para que se vea qué se elimina. `RutaService.eliminar` borra primero las valoraciones de la ruta, `UsuarioService.eliminar` las del usuario, y `EstablecimientoService.eliminar` quita el establecimiento de las rutas donde aparece antes de borrarlo. Los tres métodos son `@Transactional`: o se hace todo o no se hace nada.
 - **`Set` en la N:M y `List` en las 1:N.** Así un establecimiento no puede salir dos veces en la misma ruta. Las valoraciones sí son una lista, ordenada en `Ruta` con `@OrderBy("id DESC")` para ver primero las más recientes.
 - **`@JsonIgnore`** en `password`, en los lados inversos y en `Valoracion.ruta`. Si no, al generar el JSON la ruta incluiría sus valoraciones, cada valoración su ruta, y así sin parar.
 - **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` no son columnas de `Ruta`: se calculan con la lista de valoraciones y salen en el JSON.
@@ -233,8 +237,9 @@ Está en `android/`, escrita en Kotlin.
 | `RegistroActivity` | XML | Crear una cuenta |
 | `RutasActivity` | XML | Listar y buscar rutas |
 | `FormularioRutaActivity` | XML | Crear y editar una ruta |
-| `DetalleRutaActivity` | Jetpack Compose | Ver, valorar y eliminar una ruta |
+| `DetalleRutaActivity` | Jetpack Compose | Ver una ruta, eliminarla y gestionar la valoración propia |
 | `EstablecimientosActivity` | XML | Gestionar los establecimientos |
+| `PerfilActivity` | XML | Ver, editar y eliminar la cuenta propia |
 
 **CRUD**
 
@@ -242,7 +247,8 @@ Está en `android/`, escrita en Kotlin.
 |---|---|---|---|---|
 | Rutas | Sí | Sí | Sí | Sí |
 | Establecimientos | Sí | Sí | Sí | Sí |
-| Valoraciones | Sí | Sí | No | Sí |
+| Valoraciones | Sí | Sí | Sí | Sí |
+| Usuarios | Sí (registro) | Sí | Sí | Sí |
 
 **Arquitectura MVVM**
 
@@ -381,7 +387,7 @@ La pantalla de detalle muestra la descripción, las paradas (los establecimiento
 
 ### Valorar una ruta
 
-Pulsa **Valorar**, toca las estrellas para elegir de 1 a 5, escribe un comentario si quieres y pulsa **Aceptar**. Solo puedes valorar una vez cada ruta. Tu valoración aparece en la lista con una papelera: púlsala para eliminarla. Nadie más puede borrar tu valoración.
+Pulsa **Valorar**, toca las estrellas para elegir de 1 a 5, escribe un comentario si quieres y pulsa **Aceptar**. Solo puedes valorar una vez cada ruta. Tu valoración aparece en la lista con un lápiz, para editarla, y una papelera, para eliminarla. Nadie más puede cambiarla ni borrarla.
 
 ![Valorar una ruta](docs/capturas/valorar.png) ![Tu valoración](docs/capturas/valoracion-propia.png)
 
@@ -403,12 +409,19 @@ Pulsa el icono de cubiertos de la barra superior de la lista de rutas para ver t
 
 ![Establecimientos](docs/capturas/establecimientos.png) ![Nuevo establecimiento](docs/capturas/nuevo-establecimiento.png)
 
+### Mi cuenta
+
+Pulsa el icono de persona de la barra superior de la lista de rutas. Puedes cambiar tu nombre o tu email y pulsar **Guardar**; la contraseña solo cambia si escribes una nueva. Con **Eliminar cuenta**, y tras confirmar, se borran tu cuenta y tus valoraciones.
+
+![Mi cuenta](docs/capturas/mi-cuenta.png)
+
 ## Endpoints
 
 | Método | Ruta | Qué hace |
 |---|---|---|
 | POST | `/api/usuarios` | Registra un usuario |
 | POST | `/api/usuarios/login` | Inicia sesión |
+| GET, PUT, DELETE | `/api/usuarios/{id}` | Consulta, modifica o elimina una cuenta |
 | GET | `/api/rutas` | Lista las rutas |
 | GET | `/api/rutas/{id}` | Devuelve una ruta |
 | POST | `/api/rutas` | Crea una ruta |
@@ -421,12 +434,14 @@ Pulsa el icono de cubiertos de la barra superior de la lista de rutas para ver t
 | GET, POST | `/api/establecimientos` | Lista o crea establecimientos |
 | GET, PUT, DELETE | `/api/establecimientos/{id}` | Consulta, modifica o elimina un establecimiento |
 | GET, POST | `/api/rutas/{id}/valoraciones` | Lista las valoraciones de una ruta o añade una |
+| PUT | `/api/valoraciones/{id}` | Modifica una valoración; solo puede hacerlo su autor |
 | DELETE | `/api/valoraciones/{id}?usuarioId={idUsuario}` | Elimina una valoración; solo puede hacerlo su autor |
 
 Los errores se devuelven como `{"error": "mensaje"}` con el código 400 (datos no válidos), 401 (credenciales incorrectas), 403 (no tiene permiso), 404 (no existe) o 409 (conflicto con datos existentes).
 
 ### Permisos
 
-- Solo el autor puede eliminar su valoración. La app envía su id (`usuarioId`) y la API responde 403 si no coincide con el del autor.
+- Solo el autor puede editar o eliminar su valoración. La app envía su id (`usuarioId`) y la API responde 403 si no coincide con el del autor.
+- La app solo deja ver, editar y eliminar la cuenta con la que se ha iniciado sesión.
 - Las rutas y los establecimientos son un catálogo compartido: cualquier usuario registrado puede crearlos, editarlos y eliminarlos.
-- La API no usa tokens: se fía del `usuarioId` que envía la app, así que no puede impedir que alguien se haga pasar por otro usuario. Es una simplificación de este proyecto; un sistema real usaría Spring Security con tokens (JWT).
+- La API no usa tokens: se fía del `usuarioId` que envía la app, así que no puede impedir que alguien se haga pasar por otro usuario, ni que llame a `/api/usuarios/{id}` para cambiar o borrar una cuenta ajena. Es una simplificación de este proyecto; un sistema real usaría Spring Security con tokens (JWT).
