@@ -403,10 +403,6 @@ Pulsa el icono de cubiertos de la barra superior de la lista de rutas para ver t
 
 ![Establecimientos](docs/capturas/establecimientos.png) ![Nuevo establecimiento](docs/capturas/nuevo-establecimiento.png)
 
-## PDF de los manuales
-
-Los dos PDF, `docs/manual-instalacion.pdf` y `docs/manual-usuario.pdf`, se generan a partir de las dos secciones anteriores del README. Si cambias el texto o las capturas, vuelve a generarlos con Chrome instalado: `powershell -ExecutionPolicy Bypass -File docs\generar-pdf.ps1`.
-
 ## Endpoints
 
 | Método | Ruta | Qué hace |
