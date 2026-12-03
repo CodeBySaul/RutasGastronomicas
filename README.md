@@ -237,7 +237,7 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 
 ## Gestión de tareas
 
-He organizado las tareas en un tablero de GitHub Projects con tres columnas (Todo, In Progress y Done): [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/3). Cada tarea es una incidencia del repositorio.
+He organizado las tareas en un tablero de GitHub Projects con tres columnas (Todo, In Progress y Done): [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio.
 
 ## Manual de instalación
 
