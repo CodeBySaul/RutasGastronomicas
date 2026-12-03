@@ -253,7 +253,7 @@ Estos son los pasos para instalar y ejecutar la aplicación en un ordenador nuev
 
 ### 1. Descargar el proyecto
 
-Clona el repositorio. La carpeta que se crea contiene `backend/` y `android/`. El repositorio es privado: hace falta tener acceso a él.
+Clona el repositorio. La carpeta que se crea contiene `backend/` y `android/`.
 
 ```
 git clone https://github.com/CodeBySaul/RutasGastronomicas.git
