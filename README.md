@@ -1,8 +1,8 @@
 # Rutas Gastronómicas
 
-App Android para descubrir rutas gastronómicas de Gran Canaria. Cada ruta tiene una temática y recorre varios establecimientos, y los usuarios registrados las valoran.
+Mi proyecto es una app Android para descubrir rutas gastronómicas por Gran Canaria. Cada ruta tiene una temática (tapas, quesos, vinos…) y pasa por varios establecimientos, y quien tenga cuenta puede valorarlas.
 
-El proyecto tiene dos partes:
+Lo he dividido en dos partes:
 
 - `backend/`: API REST con Spring Boot, Spring Data JPA (Hibernate) y MariaDB.
 - `android/`: app en Kotlin con arquitectura MVVM. Las pantallas son XML, salvo el detalle de ruta, hecho con Jetpack Compose.
@@ -32,16 +32,15 @@ El proyecto tiene dos partes:
 
 - IntelliJ IDEA y Android Studio.
 - Git y GitHub, con GitHub Projects como gestor de tareas.
-- Mermaid para los diagramas del README.
 - Google Chrome, para generar los PDF de los manuales.
 
 ## Casos de uso
 
-Hay dos actores: el **visitante**, que aún no ha iniciado sesión, y el **usuario registrado**. La sesión se guarda en el móvil, así que al abrir la app no hace falta volver a identificarse.
+En la app hay dos tipos de actor: el **visitante**, que todavía no ha iniciado sesión, y el **usuario registrado**. Como la sesión se queda guardada en el móvil, no hay que identificarse cada vez que se abre.
 
 ![Diagrama de casos de uso](docs/diagramas/casos-de-uso.png)
 
-Las flechas discontinuas «extend» indican acciones opcionales: buscar sobre la lista de rutas y elegir paradas al crear o editar una ruta. Los números del diagrama son los de la tabla.
+Las flechas discontinuas «extend» marcan lo que es opcional: se puede buscar o no sobre la lista de rutas, y elegir paradas o no al crear o editar una. Los números del dibujo son los mismos que los de la tabla.
 
 | Nº | Caso de uso | Actor | Qué ocurre | Si falla |
 |---|---|---|---|---|
@@ -65,7 +64,7 @@ Las flechas discontinuas «extend» indican acciones opcionales: buscar sobre la
 
 ![Esquema entidad-relación](docs/diagramas/esquema-er.png)
 
-Notación: cada rectángulo es una entidad y cada rombo, una relación. El atributo en negrita y subrayado es la clave primaria. El par `(mín,máx)` junto a una entidad indica con cuántas ocurrencias de esa entidad se puede relacionar una sola ocurrencia de la otra, y `(1:N)` o `(N:M)` es el tipo de la relación.
+Los rectángulos son las entidades y los rombos, las relaciones. La clave primaria va en negrita y subrayada. El par `(mín,máx)` que hay junto a una entidad dice con cuántas ocurrencias de esa entidad se puede relacionar una sola de la otra, y `(1:N)` o `(N:M)` indica el tipo de relación.
 
 | Relación | Tipo | Cardinalidades | Cómo se lee |
 |---|---|---|---|
@@ -75,76 +74,17 @@ Notación: cada rectángulo es una entidad y cada rombo, una relación. El atrib
 
 ### Diagrama UML de clases
 
-Cada entidad pasa a ser una clase y cada relación, una asociación con su multiplicidad. La relación N:M queda como una colección de establecimientos dentro de `Ruta`.
+Aquí cada entidad es una clase de Java y cada relación, una asociación con su multiplicidad. La relación N:M se convierte en una colección de establecimientos dentro de `Ruta`.
 
-```mermaid
-classDiagram
-    class Usuario {
-        -Integer id
-        -String nombre
-        -String email
-        -String password
-    }
-    class Ruta {
-        -Integer id
-        -String nombre
-        -String descripcion
-        -String ubicacion
-        -String tematica
-        -Double precioMedio
-        +getValoracionMedia() Double
-        +getNumeroValoraciones() int
-    }
-    class Establecimiento {
-        -Integer id
-        -String nombre
-        -String direccion
-        -String tipo
-        -String especialidad
-    }
-    class Valoracion {
-        -Integer id
-        -Integer puntuacion
-        -String comentario
-        -LocalDate fecha
-    }
-    Usuario "1" -- "0..*" Valoracion : realiza
-    Ruta "1" -- "0..*" Valoracion : recibe
-    Ruta "0..*" -- "0..*" Establecimiento : incluye
-```
+![Diagrama UML de clases](docs/diagramas/uml-clases.png)
 
 ### Modelo relacional
 
-Cada clase pasa a ser una tabla. Las relaciones 1:N se guardan con una clave ajena en `valoraciones`, y la N:M necesita una tabla intermedia, `ruta_establecimiento`, cuya clave primaria son las dos claves ajenas juntas.
+En la base de datos cada clase acaba siendo una tabla. Para las relaciones 1:N basta con una clave ajena en `valoraciones`. La N:M necesita una tabla aparte, `ruta_establecimiento`, y su clave primaria son las dos claves ajenas juntas.
 
-```
-usuarios (id, nombre, email, password)
-    PK: id          UNIQUE: email
+![Modelo relacional](docs/diagramas/modelo-relacional.png)
 
-rutas (id, nombre, descripcion, ubicacion, tematica, precio_medio)
-    PK: id
-
-establecimientos (id, nombre, direccion, tipo, especialidad)
-    PK: id
-
-valoraciones (id, puntuacion, comentario, fecha, usuario_id, ruta_id)
-    PK: id          UNIQUE: (usuario_id, ruta_id)
-    FK: usuario_id -> usuarios.id
-    FK: ruta_id    -> rutas.id
-
-ruta_establecimiento (ruta_id, establecimiento_id)
-    PK: (ruta_id, establecimiento_id)
-    FK: ruta_id            -> rutas.id
-    FK: establecimiento_id -> establecimientos.id
-```
-
-```mermaid
-erDiagram
-    usuarios ||--o{ valoraciones : "usuario_id"
-    rutas ||--o{ valoraciones : "ruta_id"
-    rutas ||--o{ ruta_establecimiento : "ruta_id"
-    establecimientos ||--o{ ruta_establecimiento : "establecimiento_id"
-```
+Además, `usuarios.email` es único, y también lo es la pareja (`usuario_id`, `ruta_id`) de `valoraciones`.
 
 ### Campos, claves y relaciones
 
@@ -200,7 +140,7 @@ La pareja (usuario_id, ruta_id) es única: un usuario solo puede valorar una vez
 
 ## ORM
 
-El ORM es Hibernate, que usamos a través de Spring Data JPA. Cada clase del paquete `models` representa una tabla y sus anotaciones JPA dicen cómo se guarda. Con `spring.jpa.hibernate.ddl-auto=update`, Hibernate crea las tablas al arrancar a partir de las clases, sin escribir SQL.
+Como ORM uso Hibernate, a través de Spring Data JPA. Cada clase del paquete `models` es una tabla, y con las anotaciones JPA le digo cómo guardarla. Gracias a `spring.jpa.hibernate.ddl-auto=update` no he tenido que escribir SQL: Hibernate crea las tablas al arrancar a partir de las clases.
 
 ### Entidades
 
@@ -211,7 +151,7 @@ El ORM es Hibernate, que usamos a través de Spring Data JPA. Cada clase del paq
 | `Establecimiento` | `establecimientos` | Lado inverso de la relación N:M con `Ruta`. |
 | `Valoracion` | `valoraciones` | Guarda las dos claves ajenas. La pareja (usuario, ruta) es única. |
 
-Todas siguen el mismo patrón:
+Las cuatro siguen el mismo esquema:
 
 - `@Entity` y `@Table(name = "...")` para indicar la tabla.
 - `@Id` y `@GeneratedValue(strategy = GenerationType.IDENTITY)` en `id`: la clave la genera MariaDB con AUTO_INCREMENT.
@@ -226,7 +166,7 @@ Todas siguen el mismo patrón:
 | `Ruta` y `Valoracion` | 1:N | `Valoracion.ruta` | `Ruta.valoraciones` |
 | `Ruta` y `Establecimiento` | N:M | `Ruta.establecimientos` | `Establecimiento.rutas` |
 
-El lado propietario es el que define la clave ajena (en las 1:N, el de `@ManyToOne`) o la tabla intermedia (en la N:M). El lado inverso lleva `mappedBy` y no crea nada en la base de datos: solo lee la relación desde el otro extremo.
+El lado propietario es el que manda en la base de datos: define la clave ajena (en las 1:N, el de `@ManyToOne`) o la tabla intermedia (en la N:M). El otro lado lleva `mappedBy`, no crea nada y solo sirve para recorrer la relación desde el otro extremo.
 
 **1:N entre `Usuario` y `Valoracion`** (la de `Ruta` y `Valoracion` es igual, con `ruta_id`):
 
@@ -259,22 +199,22 @@ private Set<Ruta> rutas = new HashSet<>();
 
 ### Repositorios
 
-Hay un repositorio por entidad, en el paquete `repositories`. Cada uno es una interfaz que extiende `JpaRepository<Entidad, Integer>`, y Spring genera `findAll`, `findById`, `save`, `deleteById`… sin escribir código. Solo hay dos consultas añadidas, que Spring crea a partir del nombre del método:
+Tengo un repositorio por entidad en el paquete `repositories`. Son interfaces que extienden `JpaRepository<Entidad, Integer>`, así que `findAll`, `findById`, `save` o `deleteById` vienen hechos. Solo he añadido dos consultas, que Spring construye a partir del nombre del método:
 
 - `UsuarioRepository.findByEmail(email)`: busca un usuario por su email.
 - `ValoracionRepository.existsByUsuarioAndRuta(usuario, ruta)`: comprueba si un usuario ya valoró una ruta.
 
 ### Decisiones del mapeo
 
-- **Sin `cascade`.** Al eliminar hay que borrar a mano lo que depende. `RutaService.eliminar` borra primero las valoraciones de la ruta. `EstablecimientoService.eliminar` quita el establecimiento de las rutas que lo incluyen antes de borrarlo. Ambos métodos son `@Transactional`, así que se hacen juntos o no se hace ninguno.
-- **`Set` en la N:M y `List` en las 1:N.** Un establecimiento no puede repetirse en la misma ruta. Las valoraciones sí forman una lista, y en `Ruta` se ordenan con `@OrderBy("id DESC")`, las más recientes primero.
-- **`@JsonIgnore`** en `password`, en los lados inversos y en `Valoracion.ruta`. Sin él, al convertir a JSON la ruta contendría sus valoraciones, y cada valoración su ruta, en un bucle sin fin.
-- **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` de `Ruta` no son columnas: se calculan con la lista de valoraciones y aparecen en el JSON.
-- **Carga perezosa.** Las listas se leen de la base de datos solo cuando se usan. `spring.jpa.open-in-view=true` mantiene la sesión de Hibernate abierta hasta generar el JSON, para poder leerlas.
+- **No uso `cascade`.** Prefiero borrar a mano lo que depende, para que se vea qué se elimina. `RutaService.eliminar` borra primero las valoraciones de la ruta, y `EstablecimientoService.eliminar` quita el establecimiento de las rutas donde aparece antes de borrarlo. Los dos métodos son `@Transactional`: o se hace todo o no se hace nada.
+- **`Set` en la N:M y `List` en las 1:N.** Así un establecimiento no puede salir dos veces en la misma ruta. Las valoraciones sí son una lista, ordenada en `Ruta` con `@OrderBy("id DESC")` para ver primero las más recientes.
+- **`@JsonIgnore`** en `password`, en los lados inversos y en `Valoracion.ruta`. Si no, al generar el JSON la ruta incluiría sus valoraciones, cada valoración su ruta, y así sin parar.
+- **Atributos calculados.** `getValoracionMedia()` y `getNumeroValoraciones()` no son columnas de `Ruta`: se calculan con la lista de valoraciones y salen en el JSON.
+- **Carga perezosa.** Las listas solo se leen de la base de datos cuando hacen falta. Con `spring.jpa.open-in-view=true` la sesión de Hibernate sigue abierta mientras se genera el JSON y se pueden leer.
 
 ## Pruebas con la base de datos
 
-Las pruebas están en `backend/src/test/java/com/ieselrincon/rutasgastronomicas/PruebasBaseDatosTest.java`. Usan JUnit y se ejecutan contra la MariaDB real, la de `application.properties`. Todas las rutas de prueba empiezan por `ZZ-PRUEBA` y se borran al terminar cada prueba, así que no quedan datos.
+Las pruebas están en `backend/src/test/java/com/ieselrincon/rutasgastronomicas/PruebasBaseDatosTest.java`. Están hechas con JUnit y van contra mi MariaDB de verdad, la que indica `application.properties`. Las rutas que crean empiezan por `ZZ-PRUEBA` y se borran al acabar cada prueba, para no dejar datos sueltos.
 
 | Prueba | Qué comprueba |
 |---|---|
@@ -282,7 +222,7 @@ Las pruebas están en `backend/src/test/java/com/ieselrincon/rutasgastronomicas/
 | `insertarYBorrar` | Inserta una ruta, comprueba que existe, la borra y comprueba que ya no existe. |
 | `crudCompleto` | Crea una ruta, la lee, cambia su descripción y su precio, vuelve a leerla y la elimina. |
 
-Para ejecutarlas, con MariaDB en marcha, abre una terminal en `backend` y escribe `mvnw.cmd test`. En IntelliJ también se pueden lanzar con clic derecho sobre la clase y **Run**. La salida de la última ejecución fue:
+Para lanzarlas, con MariaDB arrancado, abre una terminal en `backend` y escribe `mvnw.cmd test`. Desde IntelliJ también vale hacer clic derecho sobre la clase y **Run**. Esta es la salida de una ejecución:
 
 ```
 CONECTAR: MariaDB, base de datos rutas_gastronomicas
@@ -297,11 +237,11 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
 
 ## Gestión de tareas
 
-Las tareas se siguen en un tablero de GitHub Projects con las columnas Todo, In Progress y Done: [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio y, cuando se termina, se cierra indicando el commit que la cubre.
+He organizado las tareas en un tablero de GitHub Projects con tres columnas (Todo, In Progress y Done): [Rutas Gastronómicas - Tareas](https://github.com/users/CodeBySaul/projects/1). Cada tarea es una incidencia del repositorio y la cierro indicando el commit que la resuelve.
 
 ## Manual de instalación
 
-Este manual explica cómo instalar y ejecutar la aplicación en un ordenador nuevo. Se probó en Windows 11.
+Estos son los pasos para instalar y ejecutar la aplicación en un ordenador nuevo. Los he probado en Windows 11.
 
 ### Requisitos
 
@@ -346,12 +286,24 @@ El archivo `application.properties` no se sube a Git, porque lleva la contraseñ
 
 También se puede arrancar desde una terminal abierta en la carpeta `backend`, con `mvnw.cmd spring-boot:run`.
 
+Así se ve en IntelliJ cuando el backend ya ha arrancado:
+
+![El backend arrancado en IntelliJ](docs/capturas/intellij-backend.png)
+
+En ese primer arranque Hibernate crea las tablas. Se pueden ver desde la consola de MariaDB con `USE rutas_gastronomicas;` y después `SHOW TABLES;`:
+
+![Las tablas de la base de datos en MariaDB](docs/capturas/mariadb-tablas.png)
+
 ### 5. Arrancar la app Android
 
 1. En Android Studio, elige **File > Open** y abre la carpeta `android`. Espera a que termine la sincronización de Gradle.
 2. Elige un emulador (o tu móvil) en el selector de dispositivos y pulsa **Run**. El backend tiene que estar en marcha.
 3. En Android 16 o superior, la primera vez el sistema pregunta si la app puede conectar con dispositivos cercanos. Pulsa **Allow**: sin ese permiso, la app no llega al backend.
 4. Aparece la pantalla de inicio de sesión. Entra con un usuario de prueba o crea una cuenta nueva.
+
+En Android Studio, el selector de dispositivos y el botón **Run** están arriba a la derecha:
+
+![La app ejecutándose desde Android Studio](docs/capturas/android-studio.png)
 
 ![Permiso de red local](docs/capturas/permiso-red-local.png) ![Pantalla de inicio de sesión](docs/capturas/login.png)
 
@@ -369,7 +321,7 @@ La app llama a `http://10.0.2.2:8080/api/`, que es el ordenador visto desde el e
 
 ## Manual de usuario
 
-Antes de empezar, el backend tiene que estar en marcha (consulta el manual de instalación).
+Antes de empezar, asegúrate de que el backend está en marcha (se explica en el manual de instalación).
 
 ### Iniciar sesión, crear una cuenta y cerrar sesión
 

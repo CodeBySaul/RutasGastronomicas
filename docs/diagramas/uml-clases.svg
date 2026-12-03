@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="600" viewBox="0 0 860 600" font-family="Helvetica, Arial, sans-serif"><defs><marker id="f" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10 Z" fill="#000"/></marker></defs><rect width="860" height="600" fill="#fff"/><rect x="30" y="30" width="300" height="160" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="180" y="51" text-anchor="middle" font-size="14" font-weight="bold">Usuario</text>
+<path d="M 30,62 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="42" y="83" text-anchor="start" font-size="14" >- id : Integer</text>
+<text x="42" y="103" text-anchor="start" font-size="14" >- nombre : String</text>
+<text x="42" y="123" text-anchor="start" font-size="14" >- email : String</text>
+<text x="42" y="143" text-anchor="start" font-size="14" >- password : String</text>
+<path d="M 30,156 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<rect x="530" y="30" width="300" height="160" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="51" text-anchor="middle" font-size="14" font-weight="bold">Valoracion</text>
+<path d="M 530,62 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="542" y="83" text-anchor="start" font-size="14" >- id : Integer</text>
+<text x="542" y="103" text-anchor="start" font-size="14" >- puntuacion : Integer</text>
+<text x="542" y="123" text-anchor="start" font-size="14" >- comentario : String</text>
+<text x="542" y="143" text-anchor="start" font-size="14" >- fecha : LocalDate</text>
+<path d="M 530,156 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<rect x="530" y="300" width="300" height="220" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="680" y="321" text-anchor="middle" font-size="14" font-weight="bold">Ruta</text>
+<path d="M 530,332 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="542" y="353" text-anchor="start" font-size="14" >- id : Integer</text>
+<text x="542" y="373" text-anchor="start" font-size="14" >- nombre : String</text>
+<text x="542" y="393" text-anchor="start" font-size="14" >- descripcion : String</text>
+<text x="542" y="413" text-anchor="start" font-size="14" >- ubicacion : String</text>
+<text x="542" y="433" text-anchor="start" font-size="14" >- tematica : String</text>
+<text x="542" y="453" text-anchor="start" font-size="14" >- precioMedio : Double</text>
+<path d="M 530,466 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="542" y="487" text-anchor="start" font-size="14" >+ getValoracionMedia() : Double</text>
+<text x="542" y="507" text-anchor="start" font-size="14" >+ getNumeroValoraciones() : int</text>
+<rect x="30" y="300" width="300" height="180" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="180" y="321" text-anchor="middle" font-size="14" font-weight="bold">Establecimiento</text>
+<path d="M 30,332 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="42" y="353" text-anchor="start" font-size="14" >- id : Integer</text>
+<text x="42" y="373" text-anchor="start" font-size="14" >- nombre : String</text>
+<text x="42" y="393" text-anchor="start" font-size="14" >- direccion : String</text>
+<text x="42" y="413" text-anchor="start" font-size="14" >- tipo : String</text>
+<text x="42" y="433" text-anchor="start" font-size="14" >- especialidad : String</text>
+<path d="M 30,446 h 300" fill="none" stroke="#000" stroke-width="1.3" />
+<path d="M 330,100 H 530" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="338" y="92" text-anchor="start" font-size="14" >1</text>
+<text x="522" y="92" text-anchor="end" font-size="14" >0..*</text>
+<text x="430" y="120" text-anchor="middle" font-size="14" >realiza</text>
+<path d="M 680,190 V 300" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="690" y="208" text-anchor="start" font-size="14" >0..*</text>
+<text x="690" y="292" text-anchor="start" font-size="14" >1</text>
+<text x="670" y="250" text-anchor="end" font-size="14" >recibe</text>
+<path d="M 330,380 H 530" fill="none" stroke="#000" stroke-width="1.3" />
+<text x="338" y="372" text-anchor="start" font-size="14" >0..*</text>
+<text x="522" y="372" text-anchor="end" font-size="14" >0..*</text>
+<text x="430" y="400" text-anchor="middle" font-size="14" >incluye</text>
+</svg>

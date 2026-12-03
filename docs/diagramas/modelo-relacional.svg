@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="580" viewBox="0 0 1100 580" font-family="Helvetica, Arial, sans-serif"><defs><marker id="f" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L11,5 L0,10 Z" fill="#000"/></marker></defs><rect width="1100" height="580" fill="#fff"/><text x="20" y="52" text-anchor="start" font-size="14" font-weight="bold">USUARIOS</text>
+<rect x="240" y="30" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="310" y="52" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" >id</text>
+<rect x="380" y="30" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="450" y="52" text-anchor="middle" font-size="14" >nombre</text>
+<rect x="520" y="30" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="590" y="52" text-anchor="middle" font-size="14" >email</text>
+<rect x="660" y="30" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="730" y="52" text-anchor="middle" font-size="14" >password</text>
+<text x="20" y="166" text-anchor="start" font-size="14" font-weight="bold">VALORACIONES</text>
+<rect x="240" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="310" y="166" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" >id</text>
+<rect x="380" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="450" y="166" text-anchor="middle" font-size="14" >puntuacion</text>
+<rect x="520" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="590" y="166" text-anchor="middle" font-size="14" >comentario</text>
+<rect x="660" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="730" y="166" text-anchor="middle" font-size="14" >fecha</text>
+<rect x="800" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="870" y="166" text-anchor="middle" font-size="14" font-style="italic">usuario_id</text>
+<rect x="940" y="144" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1010" y="166" text-anchor="middle" font-size="14" font-style="italic">ruta_id</text>
+<text x="20" y="280" text-anchor="start" font-size="14" font-weight="bold">RUTAS</text>
+<rect x="240" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="310" y="280" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" >id</text>
+<rect x="380" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="450" y="280" text-anchor="middle" font-size="14" >nombre</text>
+<rect x="520" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="590" y="280" text-anchor="middle" font-size="14" >descripcion</text>
+<rect x="660" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="730" y="280" text-anchor="middle" font-size="14" >ubicacion</text>
+<rect x="800" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="870" y="280" text-anchor="middle" font-size="14" >tematica</text>
+<rect x="940" y="258" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="1010" y="280" text-anchor="middle" font-size="14" >precio_medio</text>
+<text x="20" y="394" text-anchor="start" font-size="14" font-weight="bold">RUTA_ESTABLECIMIENTO</text>
+<rect x="240" y="372" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="310" y="394" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" font-style="italic">ruta_id</text>
+<rect x="380" y="372" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="450" y="394" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" font-style="italic">establecimiento_id</text>
+<text x="20" y="508" text-anchor="start" font-size="14" font-weight="bold">ESTABLECIMIENTOS</text>
+<rect x="240" y="486" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="310" y="508" text-anchor="middle" font-size="14" text-decoration="underline" font-weight="bold" >id</text>
+<rect x="380" y="486" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="450" y="508" text-anchor="middle" font-size="14" >nombre</text>
+<rect x="520" y="486" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="590" y="508" text-anchor="middle" font-size="14" >direccion</text>
+<rect x="660" y="486" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="730" y="508" text-anchor="middle" font-size="14" >tipo</text>
+<rect x="800" y="486" width="140" height="34" fill="#fff" stroke="#000" stroke-width="1.4"/>
+<text x="870" y="508" text-anchor="middle" font-size="14" >especialidad</text>
+<path d="M 870,144 V 104 H 310 V 66" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#f)"/>
+<path d="M 1010,178 V 218 H 310 V 256" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#f)"/>
+<path d="M 310,372 V 294" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#f)"/>
+<path d="M 450,406 V 446 H 310 V 484" fill="none" stroke="#000" stroke-width="1.3" marker-end="url(#f)"/>
+<text x="20" y="560" text-anchor="start" font-size="14" >Clave primaria: subrayada y en negrita. Clave ajena: en cursiva, con una flecha hacia la clave a la que apunta.</text>
+</svg>
